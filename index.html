@@ -54,7 +54,6 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* 3D Corner-Tilt Card (Black & Red Owner) */
     .card-stage { perspective: 900px; margin-bottom: 12px; }
     .vip-card {
       --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
@@ -97,8 +96,8 @@
     .cat.active { border-color: var(--rose); background: rgba(255,77,141,0.2); color: #ff8fb8; }
 
     .btn-fancy {
-      position: relative; overflow: hidden; width: 100%; border: none; border-radius: 16px; padding: 13px 16px; color: #fff;
-      font-family: inherit; font-size: 13.5px; font-weight: 800; background: linear-gradient(135deg, var(--rose), var(--violet), var(--cyan));
+      position: relative; overflow: hidden; width: 100%; border: none; border-radius: 16px; padding: 12px 14px; color: #fff;
+      font-family: inherit; font-size: 13px; font-weight: 800; background: linear-gradient(135deg, var(--rose), var(--violet), var(--cyan));
       background-size: 200% 200%; animation: gradShift 4s ease infinite;
       box-shadow: 0 10px 26px rgba(255,77,141,0.35), inset 0 1px 0 rgba(255,255,255,0.35);
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -114,11 +113,31 @@
     .bar-wrap { width: 100%; height: 10px; border-radius: 99px; background: var(--panel-2); overflow: hidden; border: 1px solid var(--line); margin: 6px 0; }
     .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--rose), var(--cyan)); transition: width 0.35s ease; }
 
-    /* Mini-games */
+    /* Summary box */
+    .today-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
+    }
+    .sum-pill { padding: 10px 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2); text-align: center; }
+    .sum-pill small { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
+    .sum-pill b { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--gold); }
+
+    /* Engaging Mini-games */
     .game-card { padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel-2); margin-bottom: 10px; }
-    .safe-dial { font-family: 'JetBrains Mono', monospace; font-size: 28px; font-weight: 800; text-align: center; padding: 12px; border-radius: 14px; background: rgba(0,0,0,0.35); border: 1px solid rgba(251,191,36,0.35); color: var(--gold); margin: 8px 0; }
-    .tap-arena { position: relative; height: 132px; border-radius: 16px; border: 1px dashed rgba(255,77,141,0.45); background: radial-gradient(circle at 50% 50%, rgba(255,77,141,0.16), rgba(0,0,0,0.28)); overflow: hidden; margin: 8px 0; }
-    .tap-target { position: absolute; width: 58px; height: 58px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(135deg, var(--gold), var(--rose)); color: #fff; font-weight: 800; font-size: 11px; cursor: pointer; box-shadow: 0 8px 20px rgba(255,77,141,0.45); }
+    .doors-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .door-btn {
+      padding: 16px 6px; border-radius: 14px; border: 1.5px solid rgba(251,191,36,0.35);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.35));
+      color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer;
+    }
+    .door-btn.lit { border-color: var(--gold); box-shadow: 0 0 18px rgba(251,191,36,0.55); background: linear-gradient(135deg, #d97706, #ef4444); }
+
+    .timing-track { position: relative; height: 28px; border-radius: 99px; background: rgba(0,0,0,0.45); border: 1px solid var(--line); overflow: hidden; margin: 10px 0; }
+    .timing-zone { position: absolute; top: 0; bottom: 0; left: 38%; width: 24%; background: rgba(16,185,129,0.35); border-left: 2px solid var(--emerald); border-right: 2px solid var(--emerald); }
+    .timing-cursor { position: absolute; top: 2px; bottom: 2px; width: 12px; border-radius: 99px; background: var(--gold); left: 0; }
+
+    .mem-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
+    .mem-pad { padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: #fff; font-weight: 800; cursor: pointer; }
+    .mem-pad.flash { background: linear-gradient(135deg, var(--cyan), var(--violet)); border-color: #fff; }
 
     /* Pet */
     .pet-stage { position: relative; border-radius: 20px; padding: 16px 14px; text-align: center; border: 1px solid rgba(255,77,141,0.25); background: radial-gradient(circle at 50% 25%, rgba(255,77,141,0.22), transparent 62%), linear-gradient(180deg, rgba(139,92,246,0.14), rgba(10,12,24,0.65)); margin-bottom: 12px; }
@@ -176,13 +195,11 @@
       </div>
     </header>
 
-    <!-- Card Switcher: Black VIP vs Red Owner -->
     <div class="panel card-switch">
       <button class="sw-btn active black" id="sw-black">Thẻ Đen VIP</button>
       <button class="sw-btn red" id="sw-red">Thẻ Đỏ Chủ</button>
     </div>
 
-    <!-- 5 Tabs -->
     <div class="panel tabs">
       <button class="tab active" data-tab="bank" id="tab-btn-bank"><span class="tab-ico"></span><span>Rút tiền</span></button>
       <button class="tab" data-tab="quest" id="tab-btn-quest"><span class="tab-ico"></span><span>30 Ngày</span></button>
@@ -209,14 +226,8 @@
           </div>
           <div class="vip-bal" id="vip-bal">Không giới hạn</div>
           <div class="vip-row">
-            <div>
-              <div class="vip-meta">CHỦ THẺ</div>
-              <div class="vip-val" id="vip-holder">Em Yêu / Người Yêu</div>
-            </div>
-            <div style="text-align:right;">
-              <div class="vip-meta" id="card-type-lbl">THẺ ĐEN</div>
-              <div class="vip-val" id="card-num-lbl" style="font-family:'JetBrains Mono',monospace;">5201 •••• 1314</div>
-            </div>
+            <div><div class="vip-meta">CHỦ THẺ</div><div class="vip-val" id="vip-holder">Em Yêu / Người Yêu</div></div>
+            <div style="text-align:right;"><div class="vip-meta" id="card-type-lbl">THẺ ĐEN</div><div class="vip-val" id="card-num-lbl" style="font-family:'JetBrains Mono',monospace;">5201 •••• 1314</div></div>
           </div>
         </div>
       </div>
@@ -248,65 +259,75 @@
           <button type="button" class="cat" data-cat="Làm đẹp">Làm đẹp</button>
           <button type="button" class="cat" data-cat="Khác">Khác</button>
         </div>
-        <label class="lbl">Số MoMo nhận</label>
-        <input class="inp" type="tel" id="momo-input" placeholder="Nhập số MoMo" />
-        <label class="lbl">Lời nhắn</label>
-        <textarea class="inp" rows="2" id="note-input" placeholder="Ví dụ: Chuyển nhanh nha Tun ơi"></textarea>
+        <label class="lbl">Số MoMo nhận</label><input class="inp" type="tel" id="momo-input" placeholder="Nhập số MoMo" />
+        <label class="lbl">Lời nhắn</label><textarea class="inp" rows="2" id="note-input" placeholder="Ví dụ: Chuyển nhanh nha Tun ơi"></textarea>
         <button class="btn-fancy" type="submit" id="send-withdraw-btn">Gửi yêu cầu rút tiền</button>
       </form>
     </section>
 
-    <!-- VIEW 2: 30-DAY QUEST & ADDICTIVE MINI-GAMES (CAP = 200.000đ) -->
+    <!-- VIEW 2: 30-DAY QUEST + 3 ENGAGING GAMES (MAX 100 PLAYS/DAY, EXACT 200.000đ) -->
     <section class="view" id="view-quest">
       <div class="panel box">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div class="box-title">Thẻ Đỏ • Lộ Trình 30 Ngày = 200.000đ</div>
           <span style="font-size:11px;font-weight:800;color:#fca5a5;" id="q-day-badge">Ngày 1/30</span>
         </div>
-        <div class="box-sub">Tối đa 6.600đ/ngày (29 ngày) + thưởng chốt 8.600đ ngày 30</div>
+        <div class="box-sub" id="q-reset-txt">Reset 06:30 sáng VN • Tối đa 100 lượt chơi/ngày</div>
 
-        <div style="font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:#fca5a5;" id="q-total-earned">0 / 200.000 đ</div>
+        <div class="today-summary">
+          <div class="sum-pill"><small>Hôm nay nhận</small><b id="sum-today-money">0 đ</b></div>
+          <div class="sum-pill"><small>Còn nhận nay</small><b id="sum-today-left">6.600 đ</b></div>
+          <div class="sum-pill"><small>Lượt đã chơi</small><b id="sum-plays">0/100</b></div>
+        </div>
+
+        <div style="font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:#fca5a5;" id="q-total-earned">0 / 200.000 đ</div>
         <div class="bar-wrap"><div class="bar-fill" id="q-total-bar"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:10px;">
-          <span id="q-today-cap">Hôm nay: 0 / 6.600 đ</span>
-          <span id="q-reset-txt">Reset 06:30 VN</span>
-        </div>
 
-        <!-- Mini-game 1: Phá két kịch tính (max 2.500đ/ngày) -->
+        <!-- Game 1: Đoán 3 Cửa -->
         <div class="game-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <b style="font-size:13px;">1. Phá Két Kịch Tính</b>
-            <span style="font-size:11px;color:var(--gold);font-weight:800;" id="safe-cap-txt">0 / 2.500đ</span>
+            <b style="font-size:13px;">1. Đoán 3 Cửa Kịch Tính</b>
+            <span style="font-size:11px;color:var(--gold);font-weight:800;" id="g1-cap">0 / 2.500đ</span>
           </div>
-          <div class="safe-dial" id="safe-dial">000</div>
+          <div style="font-size:11px;color:var(--muted);">Chọn 1 cửa — đèn chạy khóa cửa, trúng cửa Vàng ăn +500đ</div>
+          <div class="doors-3">
+            <button type="button" class="door-btn" data-door="0">Cửa 1</button>
+            <button type="button" class="door-btn" data-door="1">Cửa 2</button>
+            <button type="button" class="door-btn" data-door="2">Cửa 3</button>
+          </div>
+          <div style="font-size:11.5px;font-weight:700;text-align:center;" id="g1-msg">Chạm 1 cửa để khoá</div>
+        </div>
+
+        <!-- Game 2: Chốt Thanh Vàng -->
+        <div class="game-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <b style="font-size:13px;">2. Chốt Thanh Vàng Đúng Nhịp</b>
+            <span style="font-size:11px;color:var(--cyan);font-weight:800;" id="g2-cap">0 / 2.100đ</span>
+          </div>
+          <div class="timing-track">
+            <div class="timing-zone"></div>
+            <div class="timing-cursor" id="timing-cursor"></div>
+          </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button class="chip" style="padding:11px;" id="btn-safe-stop">Chốt số (thưởng)</button>
-            <button class="btn-fancy" id="btn-safe-toggle">Bắt đầu quay két</button>
+            <button type="button" class="chip" style="padding:10px;" id="btn-timing-start">Chạy thanh</button>
+            <button type="button" class="btn-fancy" id="btn-timing-stop">Chốt (+350đ)</button>
           </div>
         </div>
 
-        <!-- Mini-game 2: Săn Tim Chớp Nhoáng (max 1.600đ/ngày) -->
+        <!-- Game 3: Trí Nhớ 4 Ô -->
         <div class="game-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <b style="font-size:13px;">2. Săn Tim Chớp Nhoáng (12s)</b>
-            <span style="font-size:11px;color:var(--cyan);font-weight:800;" id="tap-cap-txt">0 / 1.600đ</span>
+            <b style="font-size:13px;">3. Trí Nhớ 4 Ô (Dễ Chơi)</b>
+            <span style="font-size:11px;color:var(--emerald);font-weight:800;" id="g3-cap">0 / 2.000đ</span>
           </div>
-          <div class="tap-arena" id="tap-arena">
-            <button type="button" class="tap-target" id="tap-target" style="left:120px;top:36px;">+100</button>
+          <div style="font-size:11px;color:var(--muted);" id="mem-msg">Bấm "Xem mẫu" rồi bấm lại đúng 2 ô sáng</div>
+          <div class="mem-grid">
+            <button type="button" class="mem-pad" data-pad="0">Ô 1</button>
+            <button type="button" class="mem-pad" data-pad="1">Ô 2</button>
+            <button type="button" class="mem-pad" data-pad="2">Ô 3</button>
+            <button type="button" class="mem-pad" data-pad="3">Ô 4</button>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:11.5px;color:var(--muted);" id="tap-status">Chạm mục tiêu liên tục để hốt thưởng</span>
-            <button class="chip" id="btn-tap-start">Bắt đầu 12s</button>
-          </div>
-        </div>
-
-        <!-- Mini-game 3: Nhiệm vụ tích lũy ngày (max 2.500đ/ngày) -->
-        <div class="game-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <b style="font-size:13px;">3. Nhiệm Vụ Chủ Sở Hữu</b>
-            <span style="font-size:11px;color:var(--emerald);font-weight:800;" id="task-cap-txt">0 / 2.500đ</span>
-          </div>
-          <button class="btn-fancy" id="btn-claim-daily-task">Hoàn thành nhiệm vụ hôm nay (+2.500đ)</button>
+          <button type="button" class="chip" style="width:100%;padding:9px;" id="btn-mem-start">Xem mẫu (+400đ)</button>
         </div>
 
         <!-- Day 30 Final Bonus -->
@@ -330,7 +351,6 @@
           <span style="font-size:11px;font-weight:800;color:var(--cyan);" id="pet-daily-quota">5/5 lượt hôm nay</span>
         </div>
         <div class="box-sub">Reset 06:30 VN • Lên cấp mở thưởng 8 tiếng (+300đ)</div>
-
         <div class="pet-stage">
           <div class="pet-stage-badge" id="pet-stage-lbl">Giai đoạn 1 • Bé Tun Chibi (Lv.1)</div>
           <div class="pet-avatar-wrap" id="pet-avatar-wrap"></div>
@@ -340,13 +360,11 @@
             <div class="bar-wrap"><div class="bar-fill" id="pet-exp-bar"></div></div>
           </div>
         </div>
-
         <div class="pet-actions">
           <button class="pet-act" id="btn-feed"><span>Cho ăn</span><small style="color:var(--gold);">+20 EXP</small></button>
           <button class="pet-act" id="btn-pat"><span>Vuốt ve</span><small style="color:var(--rose);">+20 EXP</small></button>
           <button class="pet-act" id="btn-level"><span>Nâng cấp</span><small style="color:var(--cyan);">+35 EXP</small></button>
         </div>
-
         <div class="level-reward-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
             <span style="font-size:12px;font-weight:800;color:#fde68a;">Thưởng lên cấp (8h = 300đ)</span>
@@ -358,7 +376,6 @@
           </div>
           <button class="btn-fancy" id="btn-claim-lvl-reward" disabled>Nhận thưởng lên cấp</button>
         </div>
-
         <div class="panel" style="padding:14px;background:var(--panel-2);margin-top:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <span style="font-size:12.5px;font-weight:800;">Ổ Trứng TunBank Plus</span>
@@ -383,26 +400,18 @@
         <div class="box-title">Vòng Quay May Mắn</div>
         <div class="box-sub">1 lượt/ngày • Reset sau 06:30 sáng VN • Min rút 50K</div>
         <div class="wheel-box">
-          <div class="wheel-ptr" id="wheel-ptr">
-            <svg width="32" height="40" viewBox="0 0 32 40"><path d="M16 38L3 10C1.5 5 5 1.5 10.5 1.5H21.5C27 1.5 30.5 5 29 10L16 38Z" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/></svg>
-          </div>
+          <div class="wheel-ptr" id="wheel-ptr"><svg width="32" height="40" viewBox="0 0 32 40"><path d="M16 38L3 10C1.5 5 5 1.5 10.5 1.5H21.5C27 1.5 30.5 5 29 10L16 38Z" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/></svg></div>
           <canvas id="wheel-canvas"></canvas>
           <button class="wheel-hub" id="wheel-hub">QUAY</button>
         </div>
         <div class="spin-banner" id="spin-msg">Kiểm tra lượt quay 06:30 VN...</div>
         <button class="btn-fancy" id="spin-btn">Quay ngay (7.5s)</button>
       </div>
-
       <div class="panel box">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="box-title">Ví thưởng vòng quay</span>
-          <span style="font-size:11px;color:var(--cyan);font-weight:800;">Min 50.000đ</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;"><span class="box-title">Ví thưởng vòng quay</span><span style="font-size:11px;color:var(--cyan);font-weight:800;">Min 50.000đ</span></div>
         <div style="font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:700;color:var(--gold);margin:6px 0;" id="reward-bal">0 đ</div>
         <div class="bar-wrap"><div class="bar-fill" id="reward-bar"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:10px;">
-          <span id="reward-pct">0%</span><span id="reward-cnt">0 lượt</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:10px;"><span id="reward-pct">0%</span><span id="reward-cnt">0 lượt</span></div>
         <button class="btn-fancy" id="withdraw-reward-btn" disabled>Rút tiền thưởng về MoMo</button>
       </div>
     </section>
@@ -429,10 +438,7 @@
 
   <div class="modal" id="receipt-modal">
     <div class="panel modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="box-title">Hoá đơn điện tử</span>
-        <button class="chip" id="close-receipt">Đóng</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span class="box-title">Hoá đơn điện tử</span><button class="chip" id="close-receipt">Đóng</button></div>
       <div id="receipt-body"></div>
       <button class="btn-fancy" style="margin-top:12px;" id="copy-receipt">Sao chép hoá đơn</button>
     </div>
@@ -440,18 +446,12 @@
 
   <div class="modal" id="settings-modal">
     <div class="panel modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span class="box-title">Cài đặt TunBank Plus</span>
-        <button class="chip" id="close-settings">Đóng</button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span class="box-title">Cài đặt TunBank Plus</span><button class="chip" id="close-settings">Đóng</button></div>
       <label class="lbl">Tên hiển thị</label><input class="inp" id="cfg-name" />
       <label class="lbl">Chủ thẻ VIP</label><input class="inp" id="cfg-holder" />
       <label class="lbl">BOT_TOKEN</label><input class="inp" id="cfg-token" style="font-family:'JetBrains Mono',monospace;font-size:12px;" />
       <label class="lbl">CHAT_ID</label><input class="inp" id="cfg-chat" style="font-family:'JetBrains Mono',monospace;font-size:12px;" />
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="chip" style="padding:12px;border-radius:14px;" id="test-tele">Test Telegram</button>
-        <button class="btn-fancy" id="save-cfg">Lưu</button>
-      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="chip" style="padding:12px;border-radius:14px;" id="test-tele">Test Telegram</button><button class="btn-fancy" id="save-cfg">Lưu</button></div>
     </div>
   </div>
 
@@ -461,44 +461,20 @@
     const DAILY_PET_LIMIT = 5, MIN_REWARD_WITHDRAW = 50000;
     const VN_OFFSET_MS = 7 * 3600 * 1000;
 
-    // 30-day exact 200.000đ cap math
-    const QUEST_CAP_TOTAL = 200000;
-    const QUEST_DAY30_BONUS = 8600;
-    const QUEST_DAILY_MAX = 6600; // 29 * 6600 + 8600 = 200000
-    const SAFE_DAILY_MAX = 2500;
-    const TAP_DAILY_MAX = 1600;
-    const TASK_DAILY_MAX = 2500;
+    const QUEST_CAP_TOTAL = 200000, QUEST_DAY30_BONUS = 8600, QUEST_DAILY_MAX = 6600;
+    const DAILY_PLAY_CAP = 100;
+    const G1_MAX = 2500, G2_MAX = 2100, G3_MAX = 2000;
 
-    const DEFAULT_CFG = {
-      BOT_TOKEN: '8562127504:AAFMvTS-sGn95rlgy64P5K56RUpR5QEHVvM',
-      CHAT_ID: '8580769327',
-      NAME: 'TunBank Plus',
-      HOLDER: 'Em Yêu / Người Yêu'
-    };
-
-    const KEYS = { CFG:'tbp_cfg_v3', HIST:'tbp_hist_v3', MOMO:'tbp_momo_v3', REWARD:'tbp_reward_v3', PET:'tbp_pet_v3', QUEST:'tbp_quest_v3', THEME:'tbp_theme_v3', SOUND:'tbp_sound_v3' };
+    const DEFAULT_CFG = { BOT_TOKEN:'8562127504:AAFMvTS-sGn95rlgy64P5K56RUpR5QEHVvM', CHAT_ID:'8580769327', NAME:'TunBank Plus', HOLDER:'Em Yêu / Người Yêu' };
+    const KEYS = { CFG:'tbp_cfg_v4', HIST:'tbp_hist_v4', MOMO:'tbp_momo_v4', REWARD:'tbp_reward_v4', PET:'tbp_pet_v4', QUEST:'tbp_quest_v4', THEME:'tbp_theme_v4', SOUND:'tbp_sound_v4' };
 
     let cfg = { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem(KEYS.CFG) || '{}') };
     let hist = JSON.parse(localStorage.getItem(KEYS.HIST) || '[]');
     let reward = { balance:0, total:0, spins:0, lastSpinPeriod:'', ...JSON.parse(localStorage.getItem(KEYS.REWARD) || '{}') };
     let pet = { exp:0, level:1, petPeriod:'', petUsedToday:0, lastEggTick:Date.now(), readyEggs:0, eggWallet:0, lvlTimers:[], lvlReady:0, ...JSON.parse(localStorage.getItem(KEYS.PET) || '{}') };
-    let quest = {
-      startPeriod: '',
-      dayIndex: 1,
-      periodKey: '',
-      earnedTotal: 0,
-      wallet: 0,
-      todayEarned: 0,
-      safeToday: 0,
-      tapToday: 0,
-      taskToday: 0,
-      day30Claimed: false,
-      ...JSON.parse(localStorage.getItem(KEYS.QUEST) || '{}')
-    };
+    let quest = { startPeriod:'', dayIndex:1, periodKey:'', earnedTotal:0, wallet:0, todayEarned:0, playsToday:0, g1Today:0, g2Today:0, g3Today:0, day30Claimed:false, ...JSON.parse(localStorage.getItem(KEYS.QUEST) || '{}') };
 
-    let cardMode = 'black'; // 'black' | 'red'
-    let soundOn = localStorage.getItem(KEYS.SOUND) !== '0';
-    let hideBal = false, selectedCat = 'Trà sữa', lastReceipt = '';
+    let cardMode = 'black', soundOn = localStorage.getItem(KEYS.SOUND) !== '0', hideBal = false, selectedCat = 'Trà sữa', lastReceipt = '';
 
     function getVNPeriodInfo(nowMs = Date.now()) {
       const vn = new Date(nowMs + VN_OFFSET_MS);
@@ -506,44 +482,37 @@
       const activeReset = nowMs >= todayResetVN ? todayResetVN : todayResetVN - 86400000;
       const activeVN = new Date(activeReset + VN_OFFSET_MS);
       const key = `${activeVN.getUTCFullYear()}-${String(activeVN.getUTCMonth()+1).padStart(2,'0')}-${String(activeVN.getUTCDate()).padStart(2,'0')}`;
-      return { key, activeReset, nextReset: activeReset + 86400000 };
+      return { key, nextReset: activeReset + 86400000 };
     }
-
     const fmt = (n) => Number(n || 0).toLocaleString('vi-VN') + ' đ';
     const parseNum = (s) => parseInt(String(s || '').replace(/[^\d]/g, ''), 10) || 0;
     const genCode = () => 'TBP-' + Math.random().toString(36).slice(2, 7).toUpperCase();
     const nowVN = () => new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
-    const fmtDur = (ms) => {
-      const s = Math.max(0, Math.floor(ms / 1000));
-      return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-    };
-
-    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._id); t._id = setTimeout(() => t.classList.remove('show'), 2500); }
-    function beep(kind = 'ok') {
+    const fmtDur = (ms) => { const s = Math.max(0, Math.floor(ms/1000)); return `${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor((s%3600)/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; };
+    function toast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._id); t._id=setTimeout(()=>t.classList.remove('show'),2500); }
+    function beep(kind='ok') {
       if (!soundOn) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)(), o = ctx.createOscillator(), g = ctx.createGain();
+        const ctx=new (window.AudioContext||window.webkitAudioContext)(), o=ctx.createOscillator(), g=ctx.createGain();
         o.connect(g); g.connect(ctx.destination);
-        if (kind === 'tick') { o.type='sine'; o.frequency.setValueAtTime(840,ctx.currentTime); g.gain.setValueAtTime(0.03,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.03); o.start(); o.stop(ctx.currentTime+0.035); }
-        else if (kind === 'fail') { o.type='sawtooth'; o.frequency.setValueAtTime(280,ctx.currentTime); o.frequency.linearRampToValueAtTime(140,ctx.currentTime+0.35); g.gain.setValueAtTime(0.05,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.38); o.start(); o.stop(ctx.currentTime+0.4); }
-        else { o.type='triangle'; o.frequency.setValueAtTime(620,ctx.currentTime); o.frequency.exponentialRampToValueAtTime(1040,ctx.currentTime+0.16); g.gain.setValueAtTime(0.07,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.28); o.start(); o.stop(ctx.currentTime+0.3); }
-      } catch (e) {}
+        if (kind==='tick'){o.type='sine';o.frequency.setValueAtTime(840,ctx.currentTime);g.gain.setValueAtTime(0.03,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.03);o.start();o.stop(ctx.currentTime+0.035);}
+        else if (kind==='fail'){o.type='sawtooth';o.frequency.setValueAtTime(280,ctx.currentTime);o.frequency.linearRampToValueAtTime(140,ctx.currentTime+0.35);g.gain.setValueAtTime(0.05,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.38);o.start();o.stop(ctx.currentTime+0.4);}
+        else {o.type='triangle';o.frequency.setValueAtTime(620,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(1040,ctx.currentTime+0.16);g.gain.setValueAtTime(0.07,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.28);o.start();o.stop(ctx.currentTime+0.3);}
+      } catch(e){}
     }
 
     document.addEventListener('pointerdown', (e) => {
       const btn = e.target.closest('.btn-fancy, .pet-act, .ico-btn, .tab, .chip');
       if (!btn) return;
       const r = btn.getBoundingClientRect(), sp = document.createElement('span');
-      sp.className = 'ripple'; sp.style.left = (e.clientX - r.left) + 'px'; sp.style.top = (e.clientY - r.top) + 'px';
-      sp.style.width = sp.style.height = Math.max(r.width, r.height) * 0.4 + 'px';
-      btn.appendChild(sp); setTimeout(() => sp.remove(), 600);
+      sp.className='ripple'; sp.style.left=(e.clientX-r.left)+'px'; sp.style.top=(e.clientY-r.top)+'px';
+      sp.style.width=sp.style.height=Math.max(r.width,r.height)*0.4+'px';
+      btn.appendChild(sp); setTimeout(()=>sp.remove(),600);
     });
 
-    // Card mode switch (Black VIP vs Red Owner)
     const vipCard = document.getElementById('vip-card');
     function setCardMode(mode) {
-      cardMode = mode;
-      const isRed = mode === 'red';
+      cardMode = mode; const isRed = mode === 'red';
       vipCard.classList.toggle('red-owner', isRed);
       document.getElementById('sw-black').classList.toggle('active', !isRed);
       document.getElementById('sw-red').classList.toggle('active', isRed);
@@ -557,29 +526,19 @@
 
     function applyCardTilt(e) {
       const r = vipCard.getBoundingClientRect();
-      const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      const x = Math.max(0, Math.min(1, (e.clientX-r.left)/r.width)), y = Math.max(0, Math.min(1, (e.clientY-r.top)/r.height));
       vipCard.classList.add('tilting');
-      vipCard.style.setProperty('--rx', ((0.5 - y) * 24).toFixed(2) + 'deg');
-      vipCard.style.setProperty('--ry', ((x - 0.5) * 28).toFixed(2) + 'deg');
-      vipCard.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
-      vipCard.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      vipCard.style.setProperty('--rx', ((0.5-y)*24).toFixed(2)+'deg'); vipCard.style.setProperty('--ry', ((x-0.5)*28).toFixed(2)+'deg');
+      vipCard.style.setProperty('--mx', (x*100).toFixed(1)+'%'); vipCard.style.setProperty('--my', (y*100).toFixed(1)+'%');
     }
-    function resetCardTilt() {
-      vipCard.classList.remove('tilting');
-      vipCard.style.setProperty('--rx','0deg'); vipCard.style.setProperty('--ry','0deg');
-      vipCard.style.setProperty('--mx','50%'); vipCard.style.setProperty('--my','50%');
-    }
+    function resetCardTilt() { vipCard.classList.remove('tilting'); vipCard.style.setProperty('--rx','0deg'); vipCard.style.setProperty('--ry','0deg'); vipCard.style.setProperty('--mx','50%'); vipCard.style.setProperty('--my','50%'); }
     vipCard.addEventListener('pointerdown', applyCardTilt);
-    vipCard.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') applyCardTilt(e); });
+    vipCard.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType==='touch') applyCardTilt(e); });
     ['pointerup','pointerleave','pointercancel'].forEach(ev => vipCard.addEventListener(ev, resetCardTilt));
 
     async function sendTele(html) {
-      const res = await fetch(`https://api.telegram.org/bot${cfg.BOT_TOKEN}/sendMessage`, {
-        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({chat_id:cfg.CHAT_ID,text:html,parse_mode:'HTML'})
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram error');
+      const res = await fetch(`https://api.telegram.org/bot${cfg.BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({chat_id:cfg.CHAT_ID,text:html,parse_mode:'HTML'}) });
+      const data = await res.json(); if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram error');
     }
 
     const SVG = {
@@ -593,399 +552,274 @@
       wheel:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
       hist:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M12 7v5l3 2"/></svg>'
     };
-
-    function chibiAvatarSVG(size = 42, stage = 1) {
-      const crown = stage >= 2 ? '<path d="M38 24L45 11L56 20L64 8L72 20L83 11L90 24Z" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>' : '';
+    function chibiAvatarSVG(size=42, stage=1) {
+      const crown = stage>=2 ? '<path d="M38 24L45 11L56 20L64 8L72 20L83 11L90 24Z" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>' : '';
       return `<svg width="${size}" height="${size}" viewBox="0 0 128 128" fill="none"><defs><linearGradient id="bgA" x1="0" y1="0" x2="128" y2="128"><stop stop-color="#ff4d8d"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="128" height="128" rx="34" fill="url(#bgA)"/><rect x="14" y="54" width="18" height="36" rx="9" fill="#111322" stroke="#ff4d8d" stroke-width="3"/><rect x="96" y="54" width="18" height="36" rx="9" fill="#111322" stroke="#22d3ee" stroke-width="3"/><rect x="30" y="28" width="68" height="72" rx="32" fill="#fbd3b8"/><path d="M28 56C28 29 45 18 65 18C86 18 100 30 100 56C91 45 81 42 66 44C51 46 38 49 28 56Z" fill="#171929"/>${crown}<circle cx="49" cy="67" r="5.5" fill="#171929"/><circle cx="47.3" cy="65.2" r="1.8" fill="#fff"/><circle cx="79" cy="67" r="5.5" fill="#171929"/><circle cx="77.3" cy="65.2" r="1.8" fill="#fff"/><ellipse cx="41" cy="76" rx="6" ry="3.5" fill="#ff6fa5" opacity="0.55"/><ellipse cx="87" cy="76" rx="6" ry="3.5" fill="#ff6fa5" opacity="0.55"/><path d="M57 81C60 86 68 86 71 81" stroke="#9f1239" stroke-width="3" stroke-linecap="round"/><path d="M36 106C42 96 86 96 92 106V128H36V106Z" fill="#1d2438"/></svg>`;
     }
 
     function renderTopIcons() {
       document.getElementById('header-avatar').innerHTML = chibiAvatarSVG(42, pet.level);
       document.getElementById('btn-sound').innerHTML = soundOn ? SVG.soundOn : SVG.soundOff;
-      document.getElementById('btn-theme').innerHTML = SVG.sun;
-      document.getElementById('btn-settings').innerHTML = SVG.gear;
-      document.querySelector('#tab-btn-bank .tab-ico').innerHTML = SVG.bank;
-      document.querySelector('#tab-btn-quest .tab-ico').innerHTML = SVG.quest;
-      document.querySelector('#tab-btn-pet .tab-ico').innerHTML = SVG.egg;
-      document.querySelector('#tab-btn-wheel .tab-ico').innerHTML = SVG.wheel;
+      document.getElementById('btn-theme').innerHTML = SVG.sun; document.getElementById('btn-settings').innerHTML = SVG.gear;
+      document.querySelector('#tab-btn-bank .tab-ico').innerHTML = SVG.bank; document.querySelector('#tab-btn-quest .tab-ico').innerHTML = SVG.quest;
+      document.querySelector('#tab-btn-pet .tab-ico').innerHTML = SVG.egg; document.querySelector('#tab-btn-wheel .tab-ico').innerHTML = SVG.wheel;
       document.querySelector('#tab-btn-history .tab-ico').innerHTML = SVG.hist;
     }
-
     function switchTab(name) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + name).classList.add('active');
-      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
-      document.querySelectorAll('.b-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      if (name === 'wheel') drawWheel();
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById('view-'+name).classList.add('active');
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab===name));
+      document.querySelectorAll('.b-btn').forEach(b => b.classList.toggle('active', b.dataset.tab===name));
+      if (name==='wheel') drawWheel();
     }
     document.querySelectorAll('[data-tab]').forEach(el => el.addEventListener('click', () => switchTab(el.dataset.tab)));
 
-    if (localStorage.getItem(KEYS.THEME) === 'light') document.documentElement.classList.replace('dark','light');
-    document.getElementById('btn-theme').addEventListener('click', () => {
-      const d = document.documentElement.classList.toggle('dark');
-      document.documentElement.classList.toggle('light', !d); localStorage.setItem(KEYS.THEME, d ? 'dark' : 'light');
-    });
-    document.getElementById('btn-sound').addEventListener('click', () => {
-      soundOn = !soundOn; localStorage.setItem(KEYS.SOUND, soundOn ? '1' : '0'); renderTopIcons(); toast(soundOn ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
-    });
+    if (localStorage.getItem(KEYS.THEME)==='light') document.documentElement.classList.replace('dark','light');
+    document.getElementById('btn-theme').addEventListener('click', () => { const d=document.documentElement.classList.toggle('dark'); document.documentElement.classList.toggle('light',!d); localStorage.setItem(KEYS.THEME,d?'dark':'light'); });
+    document.getElementById('btn-sound').addEventListener('click', () => { soundOn=!soundOn; localStorage.setItem(KEYS.SOUND,soundOn?'1':'0'); renderTopIcons(); toast(soundOn?'Đã bật âm thanh':'Đã tắt âm thanh'); });
 
     function renderBank() {
       document.getElementById('header-name').textContent = cfg.NAME;
-      document.getElementById('vip-holder').textContent = cardMode === 'red' ? `${cfg.HOLDER} (Chủ)` : cfg.HOLDER;
-      document.getElementById('card-bal-lbl').textContent = cardMode === 'red' ? 'Ví nhiệm vụ 30 ngày' : 'Hạn mức đặc quyền';
-      document.getElementById('vip-bal').textContent = hideBal ? '••••••••' : (cardMode === 'red' ? fmt(quest.wallet) : 'Không giới hạn');
+      document.getElementById('vip-holder').textContent = cardMode==='red' ? `${cfg.HOLDER} (Chủ)` : cfg.HOLDER;
+      document.getElementById('card-bal-lbl').textContent = cardMode==='red' ? 'Ví nhiệm vụ 30 ngày' : 'Hạn mức đặc quyền';
+      document.getElementById('vip-bal').textContent = hideBal ? '••••••••' : (cardMode==='red' ? fmt(quest.wallet) : 'Không giới hạn');
       document.getElementById('momo-input').value = localStorage.getItem(KEYS.MOMO) || '';
-      const sum = hist.reduce((a,b) => a + (b.amount||0), 0);
-      document.getElementById('stat-sum').textContent = fmt(sum);
-      document.getElementById('stat-cnt').textContent = hist.length + ' lần';
-      const badge = document.getElementById('hist-badge');
-      badge.style.display = hist.length ? 'inline-block' : 'none'; badge.textContent = hist.length;
+      const sum = hist.reduce((a,b)=>a+(b.amount||0),0);
+      document.getElementById('stat-sum').textContent = fmt(sum); document.getElementById('stat-cnt').textContent = hist.length+' lần';
+      const badge = document.getElementById('hist-badge'); badge.style.display = hist.length?'inline-block':'none'; badge.textContent = hist.length;
     }
-    document.getElementById('toggle-bal').addEventListener('click', () => { hideBal = !hideBal; renderBank(); });
+    document.getElementById('toggle-bal').addEventListener('click', () => { hideBal=!hideBal; renderBank(); });
 
     const amtInput = document.getElementById('amt-input');
-    amtInput.addEventListener('input', () => { const n = parseNum(amtInput.value); amtInput.value = n ? n.toLocaleString('vi-VN') : ''; });
-    document.querySelectorAll('.chip[data-amt]').forEach(c => c.addEventListener('click', () => { amtInput.value = Number(c.dataset.amt).toLocaleString('vi-VN'); }));
-    document.getElementById('chip-max').addEventListener('click', () => { amtInput.value = (2000000).toLocaleString('vi-VN'); });
-    document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => {
-      document.querySelectorAll('.cat').forEach(x => x.classList.remove('active')); c.classList.add('active'); selectedCat = c.dataset.cat;
-    }));
+    amtInput.addEventListener('input', () => { const n=parseNum(amtInput.value); amtInput.value=n?n.toLocaleString('vi-VN'):''; });
+    document.querySelectorAll('.chip[data-amt]').forEach(c => c.addEventListener('click', () => { amtInput.value=Number(c.dataset.amt).toLocaleString('vi-VN'); }));
+    document.getElementById('chip-max').addEventListener('click', () => { amtInput.value=(2000000).toLocaleString('vi-VN'); });
+    document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => { document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active')); c.classList.add('active'); selectedCat=c.dataset.cat; }));
 
     document.getElementById('withdraw-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const amount = parseNum(amtInput.value), momo = document.getElementById('momo-input').value.trim();
-      const note = document.getElementById('note-input').value.trim() || 'Không có lời nhắn';
-      if (!amount) return toast('Nhập số tiền trước nha');
-      if (momo) localStorage.setItem(KEYS.MOMO, momo);
-      const code = genCode(), time = nowVN(), btn = document.getElementById('send-withdraw-btn');
-      btn.disabled = true; btn.textContent = 'Đang gửi...';
+      e.preventDefault(); const amount=parseNum(amtInput.value), momo=document.getElementById('momo-input').value.trim(), note=document.getElementById('note-input').value.trim()||'Không có lời nhắn';
+      if (!amount) return toast('Nhập số tiền trước nha'); if (momo) localStorage.setItem(KEYS.MOMO,momo);
+      const code=genCode(), time=nowVN(), btn=document.getElementById('send-withdraw-btn'); btn.disabled=true; btn.textContent='Đang gửi...';
       try {
-        await sendTele(`<b>${cfg.NAME} • RÚT TIỀN (${cardMode === 'red' ? 'THẺ ĐỎ' : 'THẺ ĐEN'})</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMục đích: ${selectedCat}\nMoMo: <code>${momo || '-'}</code>\nLời nhắn: ${note}\nLúc: ${time}`);
-        const item = { id:Date.now(), code, type:'bank', title:selectedCat, amount, momo:momo||'-', note, time };
-        hist.unshift(item); localStorage.setItem(KEYS.HIST, JSON.stringify(hist));
-        renderBank(); renderHist(); beep('ok'); confetti({ particleCount:75, spread:70, origin:{y:0.65} }); openReceipt(item);
+        await sendTele(`<b>${cfg.NAME} • RÚT TIỀN (${cardMode==='red'?'THẺ ĐỎ':'THẺ ĐEN'})</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMục đích: ${selectedCat}\nMoMo: <code>${momo||'-'}</code>\nLời nhắn: ${note}\nLúc: ${time}`);
+        const item={id:Date.now(),code,type:'bank',title:selectedCat,amount,momo:momo||'-',note,time};
+        hist.unshift(item); localStorage.setItem(KEYS.HIST,JSON.stringify(hist)); renderBank(); renderHist(); beep('ok'); confetti({particleCount:75,spread:70,origin:{y:0.65}}); openReceipt(item);
         amtInput.value=''; document.getElementById('note-input').value='';
-      } catch (err) { toast('Lỗi Telegram: ' + err.message); }
-      finally { btn.disabled=false; btn.textContent='Gửi yêu cầu rút tiền'; }
+      } catch (err) { toast('Lỗi Telegram: '+err.message); } finally { btn.disabled=false; btn.textContent='Gửi yêu cầu rút tiền'; }
     });
 
-    // 30-Day Quest Cap Engine (exact 200.000đ)
+    // Quest & 3 games (max 100 plays/day, exact 200.000đ)
     function saveQuest() { localStorage.setItem(KEYS.QUEST, JSON.stringify(quest)); }
-    function syncQuest(now = Date.now()) {
+    function syncQuest(now=Date.now()) {
       const { key, nextReset } = getVNPeriodInfo(now);
-      if (!quest.startPeriod) { quest.startPeriod = key; quest.periodKey = key; quest.dayIndex = 1; saveQuest(); }
-      if (quest.periodKey !== key) {
-        quest.periodKey = key;
-        quest.dayIndex = Math.min(30, (quest.dayIndex || 1) + 1);
-        quest.todayEarned = 0; quest.safeToday = 0; quest.tapToday = 0; quest.taskToday = 0;
-        saveQuest();
-      }
+      if (!quest.startPeriod) { quest.startPeriod=key; quest.periodKey=key; quest.dayIndex=1; saveQuest(); }
+      if (quest.periodKey!==key) { quest.periodKey=key; quest.dayIndex=Math.min(30,(quest.dayIndex||1)+1); quest.todayEarned=0; quest.playsToday=0; quest.g1Today=0; quest.g2Today=0; quest.g3Today=0; saveQuest(); }
+      const dayCap = quest.dayIndex>=30 ? QUEST_CAP_TOTAL : (QUEST_CAP_TOTAL - QUEST_DAY30_BONUS);
       const capLeftTotal = Math.max(0, QUEST_CAP_TOTAL - quest.earnedTotal);
-      const dayCap = quest.dayIndex >= 30 ? QUEST_CAP_TOTAL : (QUEST_CAP_TOTAL - QUEST_DAY30_BONUS);
       const capLeftToday = Math.max(0, Math.min(QUEST_DAILY_MAX - quest.todayEarned, dayCap - quest.earnedTotal));
 
       document.getElementById('q-day-badge').textContent = `Ngày ${quest.dayIndex}/30`;
+      document.getElementById('q-reset-txt').textContent = `Reset 06:30 VN (${fmtDur(nextReset-now)}) • Tối đa 100 lượt/ngày`;
+      document.getElementById('sum-today-money').textContent = fmt(quest.todayEarned);
+      document.getElementById('sum-today-left').textContent = fmt(capLeftToday);
+      document.getElementById('sum-plays').textContent = `${quest.playsToday}/${DAILY_PLAY_CAP}`;
       document.getElementById('q-total-earned').textContent = `${fmt(quest.earnedTotal)} / 200.000 đ`;
-      document.getElementById('q-total-bar').style.width = Math.min(100, (quest.earnedTotal / QUEST_CAP_TOTAL) * 100) + '%';
-      document.getElementById('q-today-cap').textContent = `Hôm nay: ${fmt(quest.todayEarned)} / ${fmt(QUEST_DAILY_MAX)}`;
-      document.getElementById('q-reset-txt').textContent = `Reset 06:30 VN: ${fmtDur(nextReset - now)}`;
+      document.getElementById('q-total-bar').style.width = Math.min(100, (quest.earnedTotal/QUEST_CAP_TOTAL)*100) + '%';
 
-      document.getElementById('safe-cap-txt').textContent = `${fmt(quest.safeToday)} / ${fmt(SAFE_DAILY_MAX)}`;
-      document.getElementById('tap-cap-txt').textContent = `${fmt(quest.tapToday)} / ${fmt(TAP_DAILY_MAX)}`;
-      document.getElementById('task-cap-txt').textContent = `${fmt(quest.taskToday)} / ${fmt(TASK_DAILY_MAX)}`;
+      document.getElementById('g1-cap').textContent = `${fmt(quest.g1Today)} / ${fmt(G1_MAX)}`;
+      document.getElementById('g2-cap').textContent = `${fmt(quest.g2Today)} / ${fmt(G2_MAX)}`;
+      document.getElementById('g3-cap').textContent = `${fmt(quest.g3Today)} / ${fmt(G3_MAX)}`;
 
-      document.getElementById('btn-claim-daily-task').disabled = quest.taskToday >= TASK_DAILY_MAX || capLeftToday <= 0;
-      document.getElementById('btn-claim-day30').disabled = !(quest.dayIndex >= 30 && !quest.day30Claimed && capLeftTotal > 0);
+      const playsLeft = quest.playsToday < DAILY_PLAY_CAP;
+      document.querySelectorAll('.door-btn').forEach(b => b.disabled = !playsLeft || capLeftToday<=0);
+      document.getElementById('btn-timing-start').disabled = !playsLeft || capLeftToday<=0;
+      document.getElementById('btn-mem-start').disabled = !playsLeft || capLeftToday<=0;
+      document.getElementById('btn-claim-day30').disabled = !(quest.dayIndex>=30 && !quest.day30Claimed && capLeftTotal>0);
       document.getElementById('btn-withdraw-quest').disabled = quest.wallet < MIN_REWARD_WITHDRAW;
-      document.getElementById('btn-withdraw-quest').textContent = quest.wallet >= MIN_REWARD_WITHDRAW
-        ? `Rút tiền nhiệm vụ (${fmt(quest.wallet)})`
-        : `Ví nhiệm vụ: ${fmt(quest.wallet)} (Min 50.000đ)`;
-      return { capLeftTotal, capLeftToday };
+      document.getElementById('btn-withdraw-quest').textContent = quest.wallet>=MIN_REWARD_WITHDRAW ? `Rút tiền nhiệm vụ (${fmt(quest.wallet)})` : `Ví nhiệm vụ: ${fmt(quest.wallet)} (Min 50.000đ)`;
+      return { capLeftTotal, capLeftToday, playsLeft };
     }
 
-    function awardQuest(amount, bucket) {
-      const { capLeftTotal, capLeftToday } = syncQuest(Date.now());
-      let maxBucket = 0;
-      if (bucket === 'safe') maxBucket = Math.max(0, SAFE_DAILY_MAX - quest.safeToday);
-      if (bucket === 'tap') maxBucket = Math.max(0, TAP_DAILY_MAX - quest.tapToday);
-      if (bucket === 'task') maxBucket = Math.max(0, TASK_DAILY_MAX - quest.taskToday);
-      if (bucket === 'day30') maxBucket = QUEST_DAY30_BONUS;
-
-      const grant = Math.max(0, Math.min(amount, maxBucket, capLeftToday, capLeftTotal));
-      if (grant <= 0) return 0;
-
-      quest.earnedTotal += grant;
-      quest.todayEarned += grant;
-      quest.wallet += grant;
-      if (bucket === 'safe') quest.safeToday += grant;
-      if (bucket === 'tap') quest.tapToday += grant;
-      if (bucket === 'task') quest.taskToday += grant;
-      if (bucket === 'day30') quest.day30Claimed = true;
+    function playGameReward(amount, bucket) {
+      const { capLeftTotal, capLeftToday, playsLeft } = syncQuest(Date.now());
+      if (!playsLeft) { toast('Hết 100 lượt chơi hôm nay! Chờ 06:30 VN'); return 0; }
+      quest.playsToday += 1;
+      let maxB = bucket==='g1' ? G1_MAX-quest.g1Today : bucket==='g2' ? G2_MAX-quest.g2Today : G3_MAX-quest.g3Today;
+      const grant = Math.max(0, Math.min(amount, maxB, capLeftToday, capLeftTotal));
+      if (grant > 0) {
+        quest.earnedTotal += grant; quest.todayEarned += grant; quest.wallet += grant;
+        if (bucket==='g1') quest.g1Today += grant;
+        if (bucket==='g2') quest.g2Today += grant;
+        if (bucket==='g3') quest.g3Today += grant;
+      }
       saveQuest(); syncQuest(); renderBank();
       return grant;
     }
 
-    // Mini-game 1: Phá két
-    let safeTimer = null, safeVal = 0, safeRunning = false;
-    document.getElementById('btn-safe-toggle').addEventListener('click', () => {
-      if (safeRunning) return;
-      safeRunning = true;
-      safeTimer = setInterval(() => {
-        safeVal = (safeVal + 7) % 1000;
-        document.getElementById('safe-dial').textContent = String(safeVal).padStart(3,'0');
-        beep('tick');
-      }, 45);
-    });
-    document.getElementById('btn-safe-stop').addEventListener('click', () => {
-      if (!safeRunning) return;
-      clearInterval(safeTimer); safeRunning = false;
-      const bonus = (safeVal % 100 < 12) ? 1000 : 500;
-      const g = awardQuest(bonus, 'safe');
-      beep(g ? 'ok' : 'fail');
-      toast(g ? `Phá két trúng ${fmt(g)}!` : 'Đã chạm trần phá két hôm nay');
-    });
-
-    // Mini-game 2: Săn tim 12s
-    let tapActive = false, tapEnd = 0;
-    const arena = document.getElementById('tap-arena'), target = document.getElementById('tap-target');
-    function moveTarget() {
-      const x = Math.max(6, Math.random() * (arena.clientWidth - 68));
-      const y = Math.max(6, Math.random() * (arena.clientHeight - 68));
-      target.style.left = x + 'px'; target.style.top = y + 'px';
-    }
-    document.getElementById('btn-tap-start').addEventListener('click', () => {
-      if (tapActive) return;
-      tapActive = true; tapEnd = Date.now() + 12000; moveTarget();
-      const iv = setInterval(() => {
-        const rem = Math.max(0, Math.ceil((tapEnd - Date.now())/1000));
-        document.getElementById('tap-status').textContent = `Còn ${rem}s...`;
-        if (rem <= 0) { clearInterval(iv); tapActive = false; document.getElementById('tap-status').textContent = 'Hết giờ!'; }
-      }, 250);
-    });
-    target.addEventListener('click', () => {
-      if (!tapActive) return toast('Bấm "Bắt đầu 12s" trước nha');
-      const g = awardQuest(200, 'tap');
-      moveTarget(); beep(g ? 'ok' : 'fail');
-      if (g) toast(`Hốt +${fmt(g)}`);
+    // Game 1: 3 Doors
+    let doorBusy = false;
+    document.querySelectorAll('.door-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (doorBusy) return; doorBusy = true;
+        const pick = Number(btn.dataset.door);
+        const doors = [...document.querySelectorAll('.door-btn')];
+        let step = 0, winDoor = Math.floor(Math.random()*3);
+        const iv = setInterval(() => {
+          doors.forEach((d,i) => d.classList.toggle('lit', i === (step%3)));
+          beep('tick'); step++;
+          if (step > 12) {
+            clearInterval(iv);
+            doors.forEach((d,i) => d.classList.toggle('lit', i === winDoor));
+            const hit = pick === winDoor;
+            const g = playGameReward(hit ? 500 : 100, 'g1');
+            beep(hit ? 'ok' : 'fail');
+            document.getElementById('g1-msg').textContent = hit ? `Chuẩn cửa Vàng! +${fmt(g)}` : `Lệch cửa (${winDoor+1}), vẫn cộng +${fmt(g)}`;
+            setTimeout(() => { doors.forEach(d=>d.classList.remove('lit')); doorBusy=false; }, 650);
+          }
+        }, 95);
+      });
     });
 
-    // Mini-game 3 & Day 30
-    document.getElementById('btn-claim-daily-task').addEventListener('click', () => {
-      const g = awardQuest(TASK_DAILY_MAX, 'task');
-      beep(g ? 'ok' : 'fail');
-      toast(g ? `Nhận ${fmt(g)} nhiệm vụ chủ!` : 'Hôm nay đã nhận đủ nhiệm vụ');
+    // Game 2: Timing bar
+    let tRaf = null, tPos = 0, tDir = 1, tRun = false;
+    const cursor = document.getElementById('timing-cursor');
+    document.getElementById('btn-timing-start').addEventListener('click', () => {
+      if (tRun) return; tRun = true;
+      function step() {
+        tPos += tDir * 2.2;
+        if (tPos >= 94) { tPos = 94; tDir = -1; }
+        if (tPos <= 0) { tPos = 0; tDir = 1; }
+        cursor.style.left = tPos + '%';
+        if (tRun) tRaf = requestAnimationFrame(step);
+      }
+      tRaf = requestAnimationFrame(step);
     });
+    document.getElementById('btn-timing-stop').addEventListener('click', () => {
+      if (!tRun) return; tRun = false; cancelAnimationFrame(tRaf);
+      const inZone = tPos >= 35 && tPos <= 58;
+      const g = playGameReward(inZone ? 350 : 100, 'g2');
+      beep(inZone ? 'ok' : 'fail');
+      toast(inZone ? `Chốt chuẩn! +${fmt(g)}` : `Hơi lệch nhịp! +${fmt(g)}`);
+    });
+
+    // Game 3: Memory 2 pads
+    let memSeq = [], memInput = [], memPhase = 'idle';
+    const pads = [...document.querySelectorAll('.mem-pad')];
+    document.getElementById('btn-mem-start').addEventListener('click', () => {
+      if (memPhase==='show') return;
+      memSeq = [Math.floor(Math.random()*4), Math.floor(Math.random()*4)];
+      memInput = []; memPhase = 'show';
+      document.getElementById('mem-msg').textContent = 'Nhìn kỹ 2 ô sáng...';
+      pads[memSeq[0]].classList.add('flash'); beep('tick');
+      setTimeout(() => {
+        pads[memSeq[0]].classList.remove('flash');
+        setTimeout(() => {
+          pads[memSeq[1]].classList.add('flash'); beep('tick');
+          setTimeout(() => { pads[memSeq[1]].classList.remove('flash'); memPhase='input'; document.getElementById('mem-msg').textContent='Bấm lại đúng 2 ô!'; }, 420);
+        }, 220);
+      }, 450);
+    });
+    pads.forEach(p => p.addEventListener('click', () => {
+      if (memPhase!=='input') return;
+      memInput.push(Number(p.dataset.pad));
+      p.classList.add('flash'); setTimeout(()=>p.classList.remove('flash'),180);
+      if (memInput.length === 2) {
+        memPhase = 'idle';
+        const ok = memInput[0]===memSeq[0] && memInput[1]===memSeq[1];
+        const g = playGameReward(ok ? 400 : 100, 'g3');
+        beep(ok ? 'ok' : 'fail');
+        document.getElementById('mem-msg').textContent = ok ? `Nhớ chuẩn! +${fmt(g)}` : `Sai thứ tự, cộng +${fmt(g)}`;
+      }
+    }));
+
     document.getElementById('btn-claim-day30').addEventListener('click', () => {
-      const g = awardQuest(QUEST_DAY30_BONUS, 'day30');
-      beep('ok'); confetti({ particleCount: 120, spread: 85 });
-      toast(g ? `Chốt sổ 30 ngày đủ 200.000đ! (+${fmt(g)})` : 'Chưa đủ điều kiện');
+      quest.day30Claimed = true; quest.earnedTotal = QUEST_CAP_TOTAL; quest.wallet += QUEST_DAY30_BONUS;
+      saveQuest(); syncQuest(); renderBank(); beep('ok'); confetti({particleCount:120,spread:85}); toast('Chốt sổ 30 ngày đủ 200.000đ!');
     });
     document.getElementById('btn-withdraw-quest').addEventListener('click', async () => {
       if (quest.wallet < MIN_REWARD_WITHDRAW) return;
-      const momo = localStorage.getItem(KEYS.MOMO) || prompt('Nhập số MoMo:') || '';
-      if (!momo) return;
+      const momo = localStorage.getItem(KEYS.MOMO) || prompt('Nhập số MoMo:') || ''; if (!momo) return;
       const amount = quest.wallet, code = genCode(), time = nowVN();
       try {
         await sendTele(`<b>${cfg.NAME} • RÚT THẺ ĐỎ 30 NGÀY</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);
-        quest.wallet = 0; saveQuest(); syncQuest(); renderBank();
-        const item = { id:Date.now(), code, type:'quest', title:'Thưởng 30 Ngày Thẻ Đỏ', amount, momo, note:`Tổng tích lũy ${fmt(quest.earnedTotal)}/200k`, time };
-        hist.unshift(item); localStorage.setItem(KEYS.HIST, JSON.stringify(hist)); renderHist(); toast('Đã gửi yêu cầu rút tiền nhiệm vụ!');
+        quest.wallet=0; saveQuest(); syncQuest(); renderBank();
+        hist.unshift({id:Date.now(),code,type:'quest',title:'Thưởng 30 Ngày Thẻ Đỏ',amount,momo,note:`Tổng ${fmt(quest.earnedTotal)}/200k`,time});
+        localStorage.setItem(KEYS.HIST,JSON.stringify(hist)); renderHist(); toast('Đã gửi yêu cầu rút tiền nhiệm vụ!');
       } catch (e) { toast('Lỗi Telegram'); }
     });
 
-    // Pet & 8h clocks
+    // Pet & clocks
     function savePet() { localStorage.setItem(KEYS.PET, JSON.stringify(pet)); }
     function syncAllClocks() {
-      const now = Date.now();
-      const { key, nextReset } = getVNPeriodInfo(now);
+      const now = Date.now(), { key, nextReset } = getVNPeriodInfo(now);
       let dirty = false;
-      if (pet.petPeriod !== key) { pet.petPeriod = key; pet.petUsedToday = 0; dirty = true; }
-      const elEgg = now - (pet.lastEggTick || now);
-      if (elEgg >= EGG_CYCLE_MS) { pet.readyEggs += Math.floor(elEgg / EGG_CYCLE_MS); pet.lastEggTick = now - (elEgg % EGG_CYCLE_MS); dirty = true; }
+      if (pet.petPeriod!==key) { pet.petPeriod=key; pet.petUsedToday=0; dirty=true; }
+      const elEgg = now - (pet.lastEggTick||now);
+      if (elEgg>=EGG_CYCLE_MS) { pet.readyEggs+=Math.floor(elEgg/EGG_CYCLE_MS); pet.lastEggTick=now-(elEgg%EGG_CYCLE_MS); dirty=true; }
       if (Array.isArray(pet.lvlTimers) && pet.lvlTimers.length) {
-        const keep = [];
-        for (const f of pet.lvlTimers) { if (now >= f) { pet.lvlReady = (pet.lvlReady||0) + 1; dirty = true; } else keep.push(f); }
-        pet.lvlTimers = keep;
+        const keep=[]; for (const f of pet.lvlTimers) { if (now>=f){pet.lvlReady=(pet.lvlReady||0)+1;dirty=true;} else keep.push(f); } pet.lvlTimers=keep;
       }
       if (dirty) savePet();
-
-      document.getElementById('egg-timer').textContent = fmtDur(EGG_CYCLE_MS - (now - pet.lastEggTick));
-      document.getElementById('egg-bar').style.width = Math.min(100, (1 - (EGG_CYCLE_MS - (now - pet.lastEggTick)) / EGG_CYCLE_MS) * 100) + '%';
-      document.getElementById('egg-ready-cnt').textContent = pet.readyEggs;
-      document.getElementById('egg-wallet').textContent = fmt(pet.eggWallet);
-      document.getElementById('btn-collect-egg').disabled = pet.readyEggs <= 0;
-      document.getElementById('btn-claim-egg-wallet').disabled = pet.eggWallet < 200;
-
-      const leftPet = Math.max(0, DAILY_PET_LIMIT - pet.petUsedToday);
+      document.getElementById('egg-timer').textContent = fmtDur(EGG_CYCLE_MS-(now-pet.lastEggTick));
+      document.getElementById('egg-bar').style.width = Math.min(100,(1-(EGG_CYCLE_MS-(now-pet.lastEggTick))/EGG_CYCLE_MS)*100)+'%';
+      document.getElementById('egg-ready-cnt').textContent = pet.readyEggs; document.getElementById('egg-wallet').textContent = fmt(pet.eggWallet);
+      document.getElementById('btn-collect-egg').disabled = pet.readyEggs<=0; document.getElementById('btn-claim-egg-wallet').disabled = pet.eggWallet<200;
+      const leftPet = Math.max(0, DAILY_PET_LIMIT-pet.petUsedToday);
       document.getElementById('pet-daily-quota').textContent = `${leftPet}/${DAILY_PET_LIMIT} lượt hôm nay`;
-      document.getElementById('pet-reset-note').textContent = `Reset 06:30 VN sau ${fmtDur(nextReset - now)}`;
-      ['btn-feed','btn-pat','btn-level'].forEach(id => document.getElementById(id).disabled = leftPet <= 0);
-
-      document.getElementById('lvl-timer').textContent = pet.lvlTimers.length ? fmtDur(pet.lvlTimers[0] - now) : '--:--:--';
-      document.getElementById('lvl-queue').textContent = pet.lvlTimers.length;
-      document.getElementById('lvl-ready').textContent = pet.lvlReady || 0;
-      document.getElementById('btn-claim-lvl-reward').disabled = (pet.lvlReady || 0) <= 0;
-      document.getElementById('btn-claim-lvl-reward').textContent = (pet.lvlReady || 0) > 0 ? `Nhận thưởng lên cấp (+${fmt(pet.lvlReady * LVL_REWARD)})` : 'Nhận thưởng lên cấp';
-
-      syncQuest(now);
-      syncWheelLock(now);
+      document.getElementById('pet-reset-note').textContent = `Reset 06:30 VN sau ${fmtDur(nextReset-now)}`;
+      ['btn-feed','btn-pat','btn-level'].forEach(id=>document.getElementById(id).disabled=leftPet<=0);
+      document.getElementById('lvl-timer').textContent = pet.lvlTimers.length ? fmtDur(pet.lvlTimers[0]-now) : '--:--:--';
+      document.getElementById('lvl-queue').textContent = pet.lvlTimers.length; document.getElementById('lvl-ready').textContent = pet.lvlReady||0;
+      document.getElementById('btn-claim-lvl-reward').disabled = (pet.lvlReady||0)<=0;
+      document.getElementById('btn-claim-lvl-reward').textContent = (pet.lvlReady||0)>0 ? `Nhận thưởng lên cấp (+${fmt(pet.lvlReady*LVL_REWARD)})` : 'Nhận thưởng lên cấp';
+      syncQuest(now); syncWheelLock(now);
     }
-
     function doPetAction(expGain, lbl) {
-      syncAllClocks();
-      if (pet.petUsedToday >= DAILY_PET_LIMIT) return toast('Hết 5 lượt hôm nay! Chờ 06:30 VN');
-      pet.petUsedToday += 1; pet.exp += expGain;
-      let up = 0;
-      while (pet.exp >= 100) { pet.exp -= 100; pet.level += 1; up += 1; pet.lvlTimers.push(Date.now() + LVL_CYCLE_MS); }
-      savePet(); renderPet(); beep('ok');
-      toast(up ? `Lên Lv.${pet.level}! Mở ${up} gói 8h (+300đ)` : `${lbl} (+${expGain} EXP)`);
+      syncAllClocks(); if (pet.petUsedToday>=DAILY_PET_LIMIT) return toast('Hết 5 lượt hôm nay! Chờ 06:30 VN');
+      pet.petUsedToday+=1; pet.exp+=expGain; let up=0;
+      while (pet.exp>=100){pet.exp-=100;pet.level+=1;up+=1;pet.lvlTimers.push(Date.now()+LVL_CYCLE_MS);}
+      savePet(); renderPet(); beep('ok'); toast(up?`Lên Lv.${pet.level}! Mở ${up} gói 8h (+300đ)`:`${lbl} (+${expGain} EXP)`);
     }
     function renderPet() {
-      const stage = pet.level >= 5 ? 'Hoàng Tử Tun' : pet.level >= 2 ? 'Tun Lớn' : 'Bé Tun Chibi';
-      document.getElementById('pet-stage-lbl').textContent = `${stage} (Lv.${pet.level})`;
-      document.getElementById('pet-avatar-wrap').innerHTML = `${chibiAvatarSVG(132, pet.level)}<div class="egg-badge">200đ/8h</div>`;
-      document.getElementById('pet-exp-txt').textContent = `${pet.exp} / 100`;
-      document.getElementById('pet-exp-bar').style.width = pet.exp + '%';
-      document.getElementById('header-avatar').innerHTML = chibiAvatarSVG(42, pet.level);
-      syncAllClocks();
+      const stage = pet.level>=5?'Hoàng Tử Tun':pet.level>=2?'Tun Lớn':'Bé Tun Chibi';
+      document.getElementById('pet-stage-lbl').textContent=`${stage} (Lv.${pet.level})`;
+      document.getElementById('pet-avatar-wrap').innerHTML=`${chibiAvatarSVG(132,pet.level)}<div class="egg-badge">200đ/8h</div>`;
+      document.getElementById('pet-exp-txt').textContent=`${pet.exp} / 100`; document.getElementById('pet-exp-bar').style.width=pet.exp+'%';
+      document.getElementById('header-avatar').innerHTML=chibiAvatarSVG(42,pet.level); syncAllClocks();
     }
-    document.getElementById('btn-feed').addEventListener('click', () => doPetAction(20, 'Cho ăn'));
-    document.getElementById('btn-pat').addEventListener('click', () => doPetAction(20, 'Vuốt ve'));
-    document.getElementById('btn-level').addEventListener('click', () => doPetAction(35, 'Nâng cấp'));
-    document.getElementById('pet-avatar-wrap').addEventListener('click', () => doPetAction(10, 'Chạm cưng'));
-    document.getElementById('btn-claim-lvl-reward').addEventListener('click', () => {
-      if (!pet.lvlReady) return; const amt = pet.lvlReady * LVL_REWARD; pet.lvlReady = 0; pet.eggWallet += amt;
-      savePet(); renderPet(); beep('ok'); toast(`Nhận ${fmt(amt)} thưởng lên cấp!`);
-    });
-    document.getElementById('btn-collect-egg').addEventListener('click', () => {
-      if (!pet.readyEggs) return; const g = pet.readyEggs * EGG_REWARD; pet.readyEggs = 0; pet.eggWallet += g;
-      savePet(); renderPet(); beep('ok'); toast(`Nhận ${fmt(g)} vào ví trứng!`);
-    });
-    document.getElementById('btn-claim-egg-wallet').addEventListener('click', async () => {
-      const amount = pet.eggWallet; if (amount < 200) return;
-      const momo = localStorage.getItem(KEYS.MOMO) || prompt('Nhập số MoMo:') || ''; if (!momo) return;
-      const code = genCode(), time = nowVN();
-      try {
-        await sendTele(`<b>${cfg.NAME} • RÚT VÍ TRỨNG</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);
-        pet.eggWallet = 0; savePet(); renderPet();
-        const item = { id:Date.now(), code, type:'egg', title:'Ví Trứng TunBank Plus', amount, momo, note:'Trứng 8h', time };
-        hist.unshift(item); localStorage.setItem(KEYS.HIST, JSON.stringify(hist)); renderBank(); renderHist(); toast('Đã gửi yêu cầu rút ví trứng!');
-      } catch (e) { toast('Lỗi Telegram'); }
+    document.getElementById('btn-feed').addEventListener('click',()=>doPetAction(20,'Cho ăn'));
+    document.getElementById('btn-pat').addEventListener('click',()=>doPetAction(20,'Vuốt ve'));
+    document.getElementById('btn-level').addEventListener('click',()=>doPetAction(35,'Nâng cấp'));
+    document.getElementById('pet-avatar-wrap').addEventListener('click',()=>doPetAction(10,'Chạm cưng'));
+    document.getElementById('btn-claim-lvl-reward').addEventListener('click',()=>{if(!pet.lvlReady)return;const a=pet.lvlReady*LVL_REWARD;pet.lvlReady=0;pet.eggWallet+=a;savePet();renderPet();beep('ok');toast(`Nhận ${fmt(a)} thưởng lên cấp!`);});
+    document.getElementById('btn-collect-egg').addEventListener('click',()=>{if(!pet.readyEggs)return;const g=pet.readyEggs*EGG_REWARD;pet.readyEggs=0;pet.eggWallet+=g;savePet();renderPet();beep('ok');toast(`Nhận ${fmt(g)} vào ví trứng!`);});
+    document.getElementById('btn-claim-egg-wallet').addEventListener('click',async()=>{
+      const amount=pet.eggWallet;if(amount<200)return;const momo=localStorage.getItem(KEYS.MOMO)||prompt('Nhập số MoMo:')||'';if(!momo)return;
+      const code=genCode(),time=nowVN();
+      try{await sendTele(`<b>${cfg.NAME} • RÚT VÍ TRỨNG</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);pet.eggWallet=0;savePet();renderPet();hist.unshift({id:Date.now(),code,type:'egg',title:'Ví Trứng TunBank Plus',amount,momo,note:'Trứng 8h',time});localStorage.setItem(KEYS.HIST,JSON.stringify(hist));renderBank();renderHist();toast('Đã gửi yêu cầu rút ví trứng!');}catch(e){toast('Lỗi Telegram');}
     });
 
     // Wheel
-    const PRIZES = [
-      {label:'1K',value:1000,c:'#1e1b4b'},{label:'2K',value:2000,c:'#4c1d95'},{label:'3K',value:3000,c:'#0f172a'},
-      {label:'4K',value:4000,c:'#831843'},{label:'5K',value:5000,c:'#064e3b'},{label:'1.000.000đ',value:1000000,c:'#d97706',jack:true},
-      {label:'6K',value:6000,c:'#1e3a8a'},{label:'7K',value:7000,c:'#701a75'},{label:'8K',value:8000,c:'#115e59'},
-      {label:'9K',value:9000,c:'#3b0764'},{label:'10K',value:10000,c:'#9f1239'}
-    ];
-    const wCanvas = document.getElementById('wheel-canvas'), wCtx = wCanvas.getContext('2d'), W_SIZE = 292;
-    let wAngle = 0, spinning = false, lastSlice = -1, led = 0;
+    const PRIZES=[{label:'1K',value:1000,c:'#1e1b4b'},{label:'2K',value:2000,c:'#4c1d95'},{label:'3K',value:3000,c:'#0f172a'},{label:'4K',value:4000,c:'#831843'},{label:'5K',value:5000,c:'#064e3b'},{label:'1.000.000đ',value:1000000,c:'#d97706',jack:true},{label:'6K',value:6000,c:'#1e3a8a'},{label:'7K',value:7000,c:'#701a75'},{label:'8K',value:8000,c:'#115e59'},{label:'9K',value:9000,c:'#3b0764'},{label:'10K',value:10000,c:'#9f1239'}];
+    const wCanvas=document.getElementById('wheel-canvas'),wCtx=wCanvas.getContext('2d'),W_SIZE=292;
+    let wAngle=0,spinning=false,lastSlice=-1,led=0;
+    function syncWheelLock(now=Date.now()){if(spinning)return;const{key,nextReset}=getVNPeriodInfo(now);const locked=reward.lastSpinPeriod===key;document.getElementById('spin-btn').disabled=locked;document.getElementById('wheel-hub').disabled=locked;document.getElementById('spin-btn').textContent=locked?`Mở sau ${fmtDur(nextReset-now)}`:'Quay ngay (7.5s)';if(locked)document.getElementById('spin-msg').textContent=`Đã quay hôm nay! Qua 06:30 VN (${fmtDur(nextReset-now)}) mới quay tiếp.`;}
+    function initWheel(){const dpr=Math.min(window.devicePixelRatio||2,3);wCanvas.width=W_SIZE*dpr;wCanvas.height=W_SIZE*dpr;wCtx.setTransform(dpr,0,0,dpr,0,0);drawWheel();}
+    function drawWheel(){const cx=W_SIZE/2,cy=W_SIZE/2,r=W_SIZE/2-14,n=PRIZES.length,slice=(Math.PI*2)/n;wCtx.clearRect(0,0,W_SIZE,W_SIZE);wCtx.beginPath();wCtx.arc(cx,cy,W_SIZE/2-2,0,Math.PI*2);wCtx.fillStyle='#181829';wCtx.fill();PRIZES.forEach((p,i)=>{const a0=wAngle+i*slice,a1=a0+slice;wCtx.beginPath();wCtx.moveTo(cx,cy);wCtx.arc(cx,cy,r,a0,a1);wCtx.closePath();wCtx.fillStyle=p.c;wCtx.fill();wCtx.strokeStyle=p.jack?'#fde047':'rgba(255,255,255,0.25)';wCtx.lineWidth=p.jack?2.5:1.2;wCtx.stroke();wCtx.save();wCtx.translate(cx,cy);wCtx.rotate(a0+slice/2);wCtx.textAlign='right';wCtx.textBaseline='middle';wCtx.fillStyle='#fff';wCtx.font=p.jack?'800 11.5px "Be Vietnam Pro"':'700 13px "Be Vietnam Pro"';wCtx.fillText(p.jack?'1.000.000đ':p.label,r-12,0);wCtx.restore();});for(let i=0;i<22;i++){const a=(i/22)*Math.PI*2,lit=(i+led)%2===0;wCtx.beginPath();wCtx.arc(cx+Math.cos(a)*(r+7),cy+Math.sin(a)*(r+7),lit?3:2,0,Math.PI*2);wCtx.fillStyle=lit?'#fef08a':'rgba(255,255,255,0.4)';wCtx.fill();}}
+    function spinWheel(){const{key,nextReset}=getVNPeriodInfo(Date.now());if(spinning)return;if(reward.lastSpinPeriod===key)return toast(`Chưa qua 06:30 VN! Còn ${fmtDur(nextReset-Date.now())}`);spinning=true;document.getElementById('spin-btn').disabled=true;document.getElementById('wheel-hub').disabled=true;document.getElementById('spin-msg').textContent='Đang quay hồi hộp...';const n=PRIZES.length,slice=(Math.PI*2)/n,hitJack=Math.random()<0.001;let targetIdx,nearMiss=false;if(hitJack)targetIdx=5;else if(Math.random()<0.65){nearMiss=true;targetIdx=Math.random()<0.5?6:4;}else{const pool=[0,1,2,3,4,6,7,8,9,10];targetIdx=pool[Math.floor(Math.random()*pool.length)];}const ptr=-Math.PI/2,off=nearMiss?(targetIdx===6?0.08:slice-0.08):slice*0.5;const desired=((ptr-(targetIdx*slice+off))%(Math.PI*2)+Math.PI*2)%(Math.PI*2);const cur=((wAngle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);let delta=desired-cur;if(delta<=0)delta+=Math.PI*2;const total=Math.PI*2*9+delta,start=wAngle,dur=7500,t0=performance.now();let ledT=0;function frame(now){const el=now-t0,t=Math.min(1,el/dur);wAngle=start+total*(1-Math.pow(1-t,4.5));if(el-ledT>120){led++;ledT=el;}const norm=((ptr-wAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2),sIdx=Math.floor(norm/slice);if(sIdx!==lastSlice){lastSlice=sIdx;beep('tick');const pEl=document.getElementById('wheel-ptr');pEl.classList.add('tick');setTimeout(()=>pEl.classList.remove('tick'),65);}drawWheel();if(t<1)return requestAnimationFrame(frame);const prize=PRIZES[targetIdx];reward.balance+=prize.value;reward.total+=prize.value;reward.spins+=1;reward.lastSpinPeriod=key;localStorage.setItem(KEYS.REWARD,JSON.stringify(reward));renderReward();if(prize.jack){beep('ok');confetti({particleCount:120,spread:90});document.getElementById('spin-msg').textContent='TRÚNG 1.000.000đ RỒI!';}else if(nearMiss){beep('fail');document.getElementById('spin-msg').textContent=`Suýt trúng 1.000.000đ rồi lướt qua! Nhận ${fmt(prize.value)}`;}else{beep('ok');document.getElementById('spin-msg').textContent=`Nhận ${fmt(prize.value)} vào ví thưởng`;}spinning=false;syncWheelLock(Date.now());}requestAnimationFrame(frame);}
+    document.getElementById('spin-btn').addEventListener('click',spinWheel);document.getElementById('wheel-hub').addEventListener('click',spinWheel);
+    function renderReward(){document.getElementById('reward-bal').textContent=fmt(reward.balance);const pct=Math.min(100,Math.round((reward.balance/MIN_REWARD_WITHDRAW)*100));document.getElementById('reward-bar').style.width=pct+'%';document.getElementById('reward-pct').textContent=pct+'%';document.getElementById('reward-cnt').textContent=reward.spins+' lượt';document.getElementById('withdraw-reward-btn').disabled=reward.balance<MIN_REWARD_WITHDRAW;syncWheelLock(Date.now());}
+    document.getElementById('withdraw-reward-btn').addEventListener('click',async()=>{if(reward.balance<MIN_REWARD_WITHDRAW)return;const momo=localStorage.getItem(KEYS.MOMO)||prompt('Nhập số MoMo:')||'';if(!momo)return;const amount=reward.balance,code=genCode(),time=nowVN();try{await sendTele(`<b>${cfg.NAME} • RÚT VÍ THƯỞNG</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);reward.balance=0;localStorage.setItem(KEYS.REWARD,JSON.stringify(reward));hist.unshift({id:Date.now(),code,type:'reward',title:'Ví thưởng vòng quay',amount,momo,note:`${reward.spins} lượt quay`,time});localStorage.setItem(KEYS.HIST,JSON.stringify(hist));renderReward();renderBank();renderHist();toast('Đã gửi yêu cầu rút ví thưởng!');}catch(e){toast('Lỗi Telegram');}});
 
-    function syncWheelLock(now = Date.now()) {
-      if (spinning) return;
-      const { key, nextReset } = getVNPeriodInfo(now);
-      const locked = reward.lastSpinPeriod === key;
-      document.getElementById('spin-btn').disabled = locked;
-      document.getElementById('wheel-hub').disabled = locked;
-      document.getElementById('spin-btn').textContent = locked ? `Mở sau ${fmtDur(nextReset - now)}` : 'Quay ngay (7.5s)';
-      if (locked) document.getElementById('spin-msg').textContent = `Đã quay hôm nay! Qua 06:30 VN (${fmtDur(nextReset - now)}) mới quay tiếp.`;
-    }
-    function initWheel() { const dpr = Math.min(window.devicePixelRatio || 2, 3); wCanvas.width = W_SIZE*dpr; wCanvas.height = W_SIZE*dpr; wCtx.setTransform(dpr,0,0,dpr,0,0); drawWheel(); }
-    function drawWheel() {
-      const cx=W_SIZE/2, cy=W_SIZE/2, r=W_SIZE/2-14, n=PRIZES.length, slice=(Math.PI*2)/n;
-      wCtx.clearRect(0,0,W_SIZE,W_SIZE); wCtx.beginPath(); wCtx.arc(cx,cy,W_SIZE/2-2,0,Math.PI*2); wCtx.fillStyle='#181829'; wCtx.fill();
-      PRIZES.forEach((p,i) => {
-        const a0=wAngle+i*slice, a1=a0+slice;
-        wCtx.beginPath(); wCtx.moveTo(cx,cy); wCtx.arc(cx,cy,r,a0,a1); wCtx.closePath(); wCtx.fillStyle=p.c; wCtx.fill();
-        wCtx.strokeStyle=p.jack?'#fde047':'rgba(255,255,255,0.25)'; wCtx.lineWidth=p.jack?2.5:1.2; wCtx.stroke();
-        wCtx.save(); wCtx.translate(cx,cy); wCtx.rotate(a0+slice/2); wCtx.textAlign='right'; wCtx.textBaseline='middle'; wCtx.fillStyle='#fff';
-        wCtx.font=p.jack?'800 11.5px "Be Vietnam Pro"':'700 13px "Be Vietnam Pro"'; wCtx.fillText(p.jack?'1.000.000đ':p.label,r-12,0); wCtx.restore();
-      });
-      for (let i=0;i<22;i++) { const a=(i/22)*Math.PI*2, lit=(i+led)%2===0; wCtx.beginPath(); wCtx.arc(cx+Math.cos(a)*(r+7),cy+Math.sin(a)*(r+7),lit?3:2,0,Math.PI*2); wCtx.fillStyle=lit?'#fef08a':'rgba(255,255,255,0.4)'; wCtx.fill(); }
-    }
-    function spinWheel() {
-      const { key, nextReset } = getVNPeriodInfo(Date.now());
-      if (spinning) return;
-      if (reward.lastSpinPeriod === key) return toast(`Chưa qua 06:30 VN! Còn ${fmtDur(nextReset - Date.now())}`);
-      spinning = true; document.getElementById('spin-btn').disabled = true; document.getElementById('wheel-hub').disabled = true;
-      document.getElementById('spin-msg').textContent = 'Đang quay hồi hộp...';
-      const n=PRIZES.length, slice=(Math.PI*2)/n, hitJack=Math.random()<0.001;
-      let targetIdx, nearMiss=false;
-      if (hitJack) targetIdx=5; else if (Math.random()<0.65) { nearMiss=true; targetIdx=Math.random()<0.5?6:4; } else { const pool=[0,1,2,3,4,6,7,8,9,10]; targetIdx=pool[Math.floor(Math.random()*pool.length)]; }
-      const ptr=-Math.PI/2, off=nearMiss?(targetIdx===6?0.08:slice-0.08):slice*0.5;
-      const desired=((ptr-(targetIdx*slice+off))%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-      const cur=((wAngle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
-      let delta=desired-cur; if (delta<=0) delta+=Math.PI*2;
-      const total=Math.PI*2*9+delta, start=wAngle, dur=7500, t0=performance.now(); let ledT=0;
-      function frame(now) {
-        const el=now-t0, t=Math.min(1,el/dur); wAngle=start+total*(1-Math.pow(1-t,4.5));
-        if (el-ledT>120) { led++; ledT=el; }
-        const norm=((ptr-wAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2), sIdx=Math.floor(norm/slice);
-        if (sIdx!==lastSlice) { lastSlice=sIdx; beep('tick'); const pEl=document.getElementById('wheel-ptr'); pEl.classList.add('tick'); setTimeout(()=>pEl.classList.remove('tick'),65); }
-        drawWheel(); if (t<1) return requestAnimationFrame(frame);
-        const prize=PRIZES[targetIdx]; reward.balance+=prize.value; reward.total+=prize.value; reward.spins+=1; reward.lastSpinPeriod=key;
-        localStorage.setItem(KEYS.REWARD, JSON.stringify(reward)); renderReward();
-        if (prize.jack) { beep('ok'); confetti({particleCount:120,spread:90}); document.getElementById('spin-msg').textContent='TRÚNG 1.000.000đ RỒI!'; }
-        else if (nearMiss) { beep('fail'); document.getElementById('spin-msg').textContent=`Suýt trúng 1.000.000đ rồi lướt qua! Nhận ${fmt(prize.value)}`; }
-        else { beep('ok'); document.getElementById('spin-msg').textContent=`Nhận ${fmt(prize.value)} vào ví thưởng`; }
-        spinning=false; syncWheelLock(Date.now());
-      }
-      requestAnimationFrame(frame);
-    }
-    document.getElementById('spin-btn').addEventListener('click', spinWheel);
-    document.getElementById('wheel-hub').addEventListener('click', spinWheel);
+    function renderHist(){const box=document.getElementById('hist-list');if(!hist.length){box.innerHTML='<div style="text-align:center;color:var(--muted);padding:18px;">Chưa có giao dịch</div>';return;}box.innerHTML=hist.map((h,i)=>`<div class="hist-item" onclick="openReceipt(hist[${i}])"><div><div style="font-weight:800;font-size:13px;">${h.title}</div><div style="font-size:11px;color:var(--muted);">${h.code} • ${h.time}</div></div><div class="hist-amt ${h.type!=='bank'?'egg':''}">${fmt(h.amount)}</div></div>`).join('');}
+    document.getElementById('clear-hist').addEventListener('click',()=>{hist=[];localStorage.setItem(KEYS.HIST,'[]');renderBank();renderHist();});
+    function openReceipt(h){document.getElementById('receipt-body').innerHTML=`<div class="r-row"><span>Mã GD</span><b>${h.code}</b></div><div class="r-row"><span>Nội dung</span><b>${h.title}</b></div><div class="r-row"><span>Số tiền</span><b>${fmt(h.amount)}</b></div><div class="r-row"><span>MoMo</span><b>${h.momo}</b></div><div class="r-row"><span>Lời nhắn</span><b>${h.note}</b></div><div class="r-row"><span>Thời gian</span><b>${h.time}</b></div>`;lastReceipt=`${h.code} | ${h.title} | ${fmt(h.amount)} | MoMo: ${h.momo} | ${h.time}`;document.getElementById('receipt-modal').classList.add('open');}
+    document.getElementById('close-receipt').addEventListener('click',()=>document.getElementById('receipt-modal').classList.remove('open'));
+    document.getElementById('copy-receipt').addEventListener('click',()=>{navigator.clipboard?.writeText(lastReceipt);toast('Đã sao chép hoá đơn');});
 
-    function renderReward() {
-      document.getElementById('reward-bal').textContent = fmt(reward.balance);
-      const pct = Math.min(100, Math.round((reward.balance / MIN_REWARD_WITHDRAW) * 100));
-      document.getElementById('reward-bar').style.width = pct + '%';
-      document.getElementById('reward-pct').textContent = pct + '%';
-      document.getElementById('reward-cnt').textContent = reward.spins + ' lượt';
-      document.getElementById('withdraw-reward-btn').disabled = reward.balance < MIN_REWARD_WITHDRAW;
-      syncWheelLock(Date.now());
-    }
-    document.getElementById('withdraw-reward-btn').addEventListener('click', async () => {
-      if (reward.balance < MIN_REWARD_WITHDRAW) return;
-      const momo = localStorage.getItem(KEYS.MOMO) || prompt('Nhập số MoMo:') || ''; if (!momo) return;
-      const amount = reward.balance, code = genCode(), time = nowVN();
-      try {
-        await sendTele(`<b>${cfg.NAME} • RÚT VÍ THƯỞNG</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);
-        reward.balance=0; localStorage.setItem(KEYS.REWARD, JSON.stringify(reward));
-        hist.unshift({id:Date.now(),code,type:'reward',title:'Ví thưởng vòng quay',amount,momo,note:`${reward.spins} lượt quay`,time});
-        localStorage.setItem(KEYS.HIST, JSON.stringify(hist)); renderReward(); renderBank(); renderHist(); toast('Đã gửi yêu cầu rút ví thưởng!');
-      } catch (e) { toast('Lỗi Telegram'); }
-    });
-
-    function renderHist() {
-      const box = document.getElementById('hist-list');
-      if (!hist.length) { box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;">Chưa có giao dịch</div>'; return; }
-      box.innerHTML = hist.map((h,i) => `<div class="hist-item" onclick="openReceipt(hist[${i}])"><div><div style="font-weight:800;font-size:13px;">${h.title}</div><div style="font-size:11px;color:var(--muted);">${h.code} • ${h.time}</div></div><div class="hist-amt ${h.type!=='bank'?'egg':''}">${fmt(h.amount)}</div></div>`).join('');
-    }
-    document.getElementById('clear-hist').addEventListener('click', () => { hist=[]; localStorage.setItem(KEYS.HIST,'[]'); renderBank(); renderHist(); });
-
-    function openReceipt(h) {
-      document.getElementById('receipt-body').innerHTML = `<div class="r-row"><span>Mã GD</span><b>${h.code}</b></div><div class="r-row"><span>Nội dung</span><b>${h.title}</b></div><div class="r-row"><span>Số tiền</span><b>${fmt(h.amount)}</b></div><div class="r-row"><span>MoMo</span><b>${h.momo}</b></div><div class="r-row"><span>Lời nhắn</span><b>${h.note}</b></div><div class="r-row"><span>Thời gian</span><b>${h.time}</b></div>`;
-      lastReceipt = `${h.code} | ${h.title} | ${fmt(h.amount)} | MoMo: ${h.momo} | ${h.time}`;
-      document.getElementById('receipt-modal').classList.add('open');
-    }
-    document.getElementById('close-receipt').addEventListener('click', () => document.getElementById('receipt-modal').classList.remove('open'));
-    document.getElementById('copy-receipt').addEventListener('click', () => { navigator.clipboard?.writeText(lastReceipt); toast('Đã sao chép hoá đơn'); });
-
-    document.getElementById('btn-settings').addEventListener('click', () => {
-      document.getElementById('cfg-name').value=cfg.NAME; document.getElementById('cfg-holder').value=cfg.HOLDER;
-      document.getElementById('cfg-token').value=cfg.BOT_TOKEN; document.getElementById('cfg-chat').value=cfg.CHAT_ID;
-      document.getElementById('settings-modal').classList.add('open');
-    });
-    document.getElementById('close-settings').addEventListener('click', () => document.getElementById('settings-modal').classList.remove('open'));
-    document.getElementById('save-cfg').addEventListener('click', () => {
-      cfg = { NAME:document.getElementById('cfg-name').value.trim()||DEFAULT_CFG.NAME, HOLDER:document.getElementById('cfg-holder').value.trim()||DEFAULT_CFG.HOLDER, BOT_TOKEN:document.getElementById('cfg-token').value.trim()||DEFAULT_CFG.BOT_TOKEN, CHAT_ID:document.getElementById('cfg-chat').value.trim()||DEFAULT_CFG.CHAT_ID };
-      localStorage.setItem(KEYS.CFG, JSON.stringify(cfg)); renderBank(); document.getElementById('settings-modal').classList.remove('open'); toast('Đã lưu cài đặt');
-    });
-    document.getElementById('test-tele').addEventListener('click', async () => {
-      try { await sendTele(`<b>${cfg.NAME}</b> • Test kết nối thành công!`); toast('Đã gửi tin test'); } catch (e) { toast('Test thất bại'); }
-    });
+    document.getElementById('btn-settings').addEventListener('click',()=>{document.getElementById('cfg-name').value=cfg.NAME;document.getElementById('cfg-holder').value=cfg.HOLDER;document.getElementById('cfg-token').value=cfg.BOT_TOKEN;document.getElementById('cfg-chat').value=cfg.CHAT_ID;document.getElementById('settings-modal').classList.add('open');});
+    document.getElementById('close-settings').addEventListener('click',()=>document.getElementById('settings-modal').classList.remove('open'));
+    document.getElementById('save-cfg').addEventListener('click',()=>{cfg={NAME:document.getElementById('cfg-name').value.trim()||DEFAULT_CFG.NAME,HOLDER:document.getElementById('cfg-holder').value.trim()||DEFAULT_CFG.HOLDER,BOT_TOKEN:document.getElementById('cfg-token').value.trim()||DEFAULT_CFG.BOT_TOKEN,CHAT_ID:document.getElementById('cfg-chat').value.trim()||DEFAULT_CFG.CHAT_ID};localStorage.setItem(KEYS.CFG,JSON.stringify(cfg));renderBank();document.getElementById('settings-modal').classList.remove('open');toast('Đã lưu cài đặt');});
+    document.getElementById('test-tele').addEventListener('click',async()=>{try{await sendTele(`<b>${cfg.NAME}</b> • Test kết nối thành công!`);toast('Đã gửi tin test');}catch(e){toast('Test thất bại');}});
 
     renderTopIcons(); renderBank(); renderPet(); renderReward(); renderHist(); initWheel(); syncQuest();
     setInterval(syncAllClocks, 1000);
