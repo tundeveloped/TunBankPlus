@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ngân hàng &amp; TunBank Plus 👑</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          animation: {
+            'blob': 'blob 12s infinite alternate',
+            'shimmer': 'shimmer 2.8s linear infinite',
+            'float': 'float 3.5s ease-in-out infinite',
+            'pop': 'pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(35px, -35px) scale(1.12)' },
+              '100%': { transform: 'translate(-25px, 25px) scale(0.92)' },
+            },
+            shimmer: {
+              '0%': { transform: 'translateX(-100%)' },
+              '100%': { transform: 'translateX(100%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.92)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at center, #1a1230 0%, #07070c 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+    }
+    #splash-screen.hide {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+    }
+    .splash-bar-fill {
+      width: 0%;
+      animation: splashLoad 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes splashLoad {
+      0% { width: 0%; }
+      65% { width: 82%; }
+      100% { width: 100%; }
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .dark .glass-panel {
+      background: rgba(16, 15, 26, 0.68);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    /* 3D VIP Black Card with Holographic Shine */
+    .card-scene {
+      perspective: 1200px;
+    }
+
+    .vip-card {
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out, box-shadow 0.3s ease;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(244, 63, 94, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(45, 212, 191, 0.2), transparent 45%),
+        linear-gradient(135deg, #0d0d14 0%, #1a1326 42%, #2a1026 75%, #0c0c12 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-card-holo {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(255, 255, 255, 0.08) 38%,
+        rgba(251, 191, 36, 0.14) 48%,
+        rgba(45, 212, 191, 0.12) 56%,
+        transparent 80%
+      );
+      transform: translateX(-100%);
+      animation: shimmer 5.5s infinite linear;
+    }
+
+    /* Dynamic Shimmer on Submit Button */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: translateX(-160%) skewX(-20deg);
+      animation: btnGlow 3.2s infinite ease-in-out;
+    }
+    @keyframes btnGlow {
+      0% { transform: translateX(-160%) skewX(-20deg); }
+      45%, 100% { transform: translateX(280%) skewX(-20deg); }
+    }
+
+    /* Floating Hearts Animation */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: riseUp 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes riseUp {
+      0% { transform: translateY(0) scale(0.75) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-250px) scale(1.45) rotate(24deg); opacity: 0; }
+    }
+
+    /* Wheel Pointer Bounce */
+    #wheel-pointer {
+      transform-origin: top center;
+      transition: transform 0.08s ease-out;
+    }
+    #wheel-pointer.tick {
+      transform: translateX(-50%) rotate(-18deg);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 63, 94, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f6f3f8] dark:bg-[#07070c] text-slate-900 dark:text-slate-100 transition-colors duration-300 relative selection:bg-rose-500 selection:text-white">
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <div class="w-20 h-20 rounded-3xl bg-gradient-to-br from-rose-500 via-fuchsia-500 to-teal-400 flex items-center justify-center shadow-2xl shadow-rose-500/40 animate-float mb-5">
+      <span class="text-4xl">👑</span>
+    </div>
+    <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-rose-200 to-teal-200 bg-clip-text text-transparent">
+      Ngân hàng &amp; Tun Developed
+    </h1>
+    <p class="text-xs uppercase tracking-[0.22em] text-slate-400 mt-1.5">VIP Love Banking Experience</p>
+    <div class="w-48 h-1.5 bg-white/10 rounded-full overflow-hidden mt-7">
+      <div class="splash-bar-fill h-full rounded-full bg-gradient-to-r from-rose-500 via-fuchsia-500 to-teal-400"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Gradient Orbs (Pink / Purple / Teal) -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute -top-28 -left-24 w-80 h-80 md:w-[34rem] md:h-[34rem] bg-rose-400/25 dark:bg-rose-600/20 rounded-full blur-[90px] animate-blob"></div>
+    <div class="absolute top-1/3 -right-24 w-72 h-72 md:w-[30rem] md:h-[30rem] bg-purple-400/20 dark:bg-violet-600/20 rounded-full blur-[90px] animate-blob" style="animation-delay: 2.5s;"></div>
+    <div class="absolute -bottom-24 left-1/4 w-80 h-80 md:w-[32rem] md:h-[32rem] bg-teal-300/25 dark:bg-teal-500/15 rounded-full blur-[95px] animate-blob" style="animation-delay: 5s;"></div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed top-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-6xl mx-auto px-4 pt-4 pb-28 md:py-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6 md:mb-8">
+      <div class="flex items-center gap-3">
+        <div class="relative w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-gradient-to-br from-rose-500 via-fuchsia-500 to-teal-400 flex items-center justify-center shadow-lg shadow-rose-500/25 text-white shrink-0">
+          <i data-lucide="landmark" class="w-5 h-5 md:w-6 md:h-6"></i>
+          <span class="absolute -top-1.5 -right-1.5 text-sm drop-shadow">👑</span>
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-acct-name" class="font-extrabold text-base sm:text-lg md:text-xl tracking-tight bg-gradient-to-r from-rose-500 via-fuchsia-400 to-teal-400 bg-clip-text text-transparent truncate">
+            Ngân hàng &amp; Tun Developed
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span class="truncate">@TunDeveloped_bot • Đã kết nối</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="sound-toggle" title="Bật/Tắt âm thanh" class="p-2.5 rounded-xl glass-panel hover:bg-rose-500/10 text-slate-600 dark:text-slate-300 transition active:scale-95">
+          <i data-lucide="volume-2" id="sound-icon" class="w-5 h-5"></i>
+        </button>
+        <button id="theme-toggle" title="Chế độ Sáng/Tối" class="p-2.5 rounded-xl glass-panel hover:bg-rose-500/10 text-slate-600 dark:text-slate-300 transition active:scale-95">
+          <i data-lucide="sun" id="theme-icon" class="w-5 h-5"></i>
+        </button>
+        <button onclick="openSettingsModal()" title="Cài đặt Bot & Thẻ" class="p-2.5 rounded-xl glass-panel hover:bg-rose-500/10 text-slate-600 dark:text-slate-300 transition active:scale-95">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Switch -->
+    <div class="flex items-center gap-1.5 p-1.5 rounded-2xl glass-panel mb-6 max-w-xl mx-auto md:mx-0">
+      <button data-tab="withdraw" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-500 text-white shadow-md shadow-rose-500/25">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        Rút tiền
+      </button>
+      <button data-tab="wheel" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+        Vòng quay
+      </button>
+      <button data-tab="history" class="tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5">
+        <i data-lucide="history" class="w-4 h-4"></i>
+        Lịch sử
+        <span id="history-badge" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-500/20 text-rose-500 dark:text-rose-300 font-bold">0</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: WITHDRAWAL & 3D BLACK CARD -->
+    <section id="tab-withdraw" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left Column -->
+      <div class="lg:col-span-5 space-y-5">
+        <!-- 3D Interactive VIP Black Card -->
+        <div class="card-scene">
+          <div id="vip-card" class="vip-card rounded-[1.75rem] p-6 md:p-7 text-white shadow-2xl shadow-black/40 border border-white/15 cursor-pointer select-none min-h-[228px] flex flex-col justify-between">
+            <div class="vip-card-holo"></div>
+
+            <!-- Card Top -->
+            <div class="flex items-start justify-between relative z-10">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-[10px] font-bold tracking-widest uppercase text-amber-300 border border-white/15">
+                  <i data-lucide="crown" class="w-3 h-3"></i>
+                  VIP BLACK CARD
+                </span>
+                <p id="card-brand-name" class="mt-2 font-extrabold tracking-wide text-sm text-white/95">Ngân hàng &amp; Tun Developed</p>
+              </div>
+              <div class="flex items-center gap-2 text-white/80">
+                <i data-lucide="nfc" class="w-5 h-5"></i>
+                <!-- EMV Chip -->
+                <div class="w-10 h-7 rounded-md bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600 shadow-inner border border-amber-100/50 relative overflow-hidden">
+                  <div class="absolute inset-x-0 top-1/2 h-[1px] bg-amber-900/40"></div>
+                  <div class="absolute inset-y-0 left-1/3 w-[1px] bg-amber-900/40"></div>
+                  <div class="absolute inset-y-0 right-1/3 w-[1px] bg-amber-900/40"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Balance -->
+            <div class="relative z-10 my-4">
+              <div class="flex items-center gap-2 text-xs text-white/70 font-medium mb-1">
+                <span>Hạn mức đặc quyền</span>
+                <button id="toggle-balance-btn" type="button" class="hover:text-white transition p-0.5">
+                  <i data-lucide="eye" id="balance-eye-icon" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div id="card-balance-display" class="text-2xl md:text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-rose-100 to-amber-200">
+                Không giới hạn ❤️
+              </div>
+            </div>
+
+            <!-- Card Bottom -->
+            <div class="flex items-end justify-between relative z-10">
+              <div>
+                <p class="text-[10px] uppercase tracking-widest text-white/50">Chủ thẻ VIP</p>
+                <p id="card-holder-display" class="font-bold text-sm md:text-base tracking-wide text-white">Em Yêu / Người Yêu</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] uppercase tracking-widest text-white/50">Số thẻ ảo</p>
+                <p class="font-mono text-xs md:text-sm tracking-widest text-teal-200">5201 •••• •••• 1314</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="grid grid-cols-2 gap-3.5">
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1.5">
+              <span>Tổng đã rút</span>
+              <i data-lucide="trending-up" class="w-4 h-4 text-teal-400"></i>
+            </div>
+            <p id="stat-total-amount" class="text-lg font-extrabold text-slate-900 dark:text-white">0 đ</p>
+          </div>
+          <div class="glass-panel rounded-2xl p-4">
+            <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium mb-1.5">
+              <span>Số lần rút</span>
+              <i data-lucide="heart" class="w-4 h-4 text-rose-500 fill-rose-500"></i>
+            </div>
+            <p id="stat-total-count" class="text-lg font-extrabold text-slate-900 dark:text-white">0 lần</p>
+          </div>
+        </div>
+
+        <!-- Bot Status Card -->
+        <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500/20 to-teal-500/20 text-rose-500 dark:text-teal-300 flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div class="text-xs leading-relaxed text-slate-600 dark:text-slate-300 min-w-0">
+            <p class="font-bold text-slate-900 dark:text-white truncate">𝑻𝒖𝒏 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒅 𝑲𝒊𝒏𝒈👑</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Gửi thông báo rút tiền tức thì qua Telegram Bot</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Withdrawal Form -->
+      <div class="lg:col-span-7">
+        <form id="withdraw-form" class="glass-panel rounded-3xl p-5 md:p-7 space-y-5 shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg md:text-xl font-extrabold tracking-tight">Tạo Yêu Cầu Rút Tiền</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Chọn nhanh số tiền và lời nhắn dễ thương nhé</p>
+            </div>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              Sẵn sàng
+            </span>
+          </div>
+
+          <!-- Amount Input -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Số tiền muốn rút (VNĐ)
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                inputmode="numeric"
+                id="amount-input"
+                placeholder="0"
+                class="w-full bg-slate-100/80 dark:bg-black/40 border border-slate-200/80 dark:border-white/10 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15 rounded-2xl px-4 py-4 pr-16 text-2xl md:text-3xl font-extrabold tracking-tight outline-none transition"
+              />
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400 dark:text-slate-500 bg-slate-200/70 dark:bg-white/10 px-2 py-1 rounded-lg">VNĐ</span>
+            </div>
+
+            <!-- Preset Chips -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3">
+              <button type="button" data-amount="50000" class="preset-chip py-2.5 rounded-xl text-xs font-bold bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 hover:border-rose-500 hover:text-rose-500 transition active:scale-95">50k</button>
+              <button type="button" data-amount="100000" class="preset-chip py-2.5 rounded-xl text-xs font-bold bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 hover:border-rose-500 hover:text-rose-500 transition active:scale-95">100k</button>
+              <button type="button" data-amount="200000" class="preset-chip py-2.5 rounded-xl text-xs font-bold bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 hover:border-rose-500 hover:text-rose-500 transition active:scale-95">200k</button>
+              <button type="button" data-amount="500000" class="preset-chip py-2.5 rounded-xl text-xs font-bold bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 hover:border-rose-500 hover:text-rose-500 transition active:scale-95">500k</button>
+              <button type="button" data-amount="1000000" class="preset-chip py-2.5 rounded-xl text-xs font-bold bg-white/70 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 hover:border-rose-500 hover:text-rose-500 transition active:scale-95">1M</button>
+              <button type="button" id="preset-all" class="py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-500/15 to-amber-500/15 border border-rose-500/30 text-rose-500 dark:text-rose-300 hover:from-rose-500 hover:to-pink-500 hover:text-white transition active:scale-95">Tất cả</button>
+            </div>
+          </div>
+
+          <!-- Category Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Lý do / Mục đích
+            </label>
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+              <button type="button" data-category="Trà sữa" data-emoji="🧋" class="cat-btn p-2.5 rounded-2xl border border-rose-500 bg-rose-500/15 text-rose-600 dark:text-rose-300 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-xl">🧋</span>
+                <span class="text-[11px] font-bold">Trà sữa</span>
+              </button>
+              <button type="button" data-category="Ăn uống" data-emoji="🍜" class="cat-btn p-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-rose-400 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-xl">🍜</span>
+                <span class="text-[11px] font-bold">Ăn uống</span>
+              </button>
+              <button type="button" data-category="Mua sắm" data-emoji="🛍️" class="cat-btn p-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-rose-400 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-xl">🛍️</span>
+                <span class="text-[11px] font-bold">Mua sắm</span>
+              </button>
+              <button type="button" data-category="Đi chơi" data-emoji="🎡" class="cat-btn p-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-rose-400 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-xl">🎡</span>
+                <span class="text-[11px] font-bold">Đi chơi</span>
+              </button>
+              <button type="button" data-category="Làm đẹp" data-emoji="💄" class="cat-btn p-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-rose-400 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-xl">💄</span>
+                <span class="text-[11px] font-bold">Làm đẹp</span>
+              </button>
+              <button type="button" data-category="Khác" data-emoji="💌" class="cat-btn p-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-rose-400 flex flex-col items-center gap-1 transition active:scale-95">
+                <span class="text-xl">💌</span>
+                <span class="text-[11px] font-bold">Khác</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- MoMo Phone -->
+          <div>
+            <label for="momo-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Số điện thoại MoMo nhận tiền
+            </label>
+            <div class="relative">
+              <i data-lucide="smartphone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input
+                type="tel"
+                id="momo-phone"
+                placeholder="Nhập số MoMo (tự động lưu nhớ cho lần sau)"
+                class="w-full bg-slate-100/80 dark:bg-black/40 border border-slate-200/80 dark:border-white/10 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15 rounded-2xl pl-10 pr-4 py-3 text-sm outline-none transition"
+              />
+            </div>
+          </div>
+
+          <!-- Message Note -->
+          <div>
+            <label for="note-input" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+              Lời nhắn dễ thương
+            </label>
+            <textarea
+              id="note-input"
+              rows="2"
+              placeholder="Ví dụ: Anh yêu chuyển em mua trà sữa full topping nhé ❤️"
+              class="w-full bg-slate-100/80 dark:bg-black/40 border border-slate-200/80 dark:border-white/10 focus:border-rose-500 focus:ring-4 focus:ring-rose-500/15 rounded-2xl px-4 py-3 text-sm outline-none transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Shimmer Submit Button -->
+          <button
+            type="submit"
+            id="submit-btn"
+            class="btn-shimmer w-full py-4 px-6 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-rose-500 via-fuchsia-500 to-teal-500 hover:brightness-110 active:scale-[0.98] transition shadow-xl shadow-rose-500/30 flex items-center justify-center gap-2.5"
+          >
+            <i data-lucide="send" id="submit-icon" class="w-5 h-5"></i>
+            <span id="submit-text">Gửi Yêu Cầu Rút Tiền</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: LUCKY WHEEL & REWARD WALLET -->
+    <section id="tab-wheel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Wheel Card -->
+      <div class="lg:col-span-7 glass-panel rounded-3xl p-5 md:p-7 flex flex-col items-center shadow-xl shadow-slate-900/5 dark:shadow-black/30">
+        <div class="text-center mb-4">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-500 dark:text-amber-300 text-[11px] font-bold border border-amber-500/25 mb-2">
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+            GIẢI ĐẶC BIỆT: 1.000.000 đ
+          </span>
+          <h2 class="text-xl md:text-2xl font-extrabold tracking-tight">Vòng Quay May Mắn</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tích lũy đủ 50.000 đ là được rút về MoMo ngay!</p>
+        </div>
+
+        <!-- Crisp High-DPI Wheel Container -->
+        <div class="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] my-3 select-none">
+          <!-- Outer Glow -->
+          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-rose-500/30 via-fuchsia-500/20 to-amber-400/30 blur-2xl pointer-events-none"></div>
+          <!-- Pointer -->
+          <div id="wheel-pointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]">
+            <svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 42L4 12C1.5 6.5 5.5 2 11.5 2H24.5C30.5 2 34.5 6.5 32 12L18 42Z" fill="url(#ptrGrad)" stroke="#fff" stroke-width="2.5"/>
+              <circle cx="18" cy="12" r="4" fill="#fff"/>
+              <defs>
+                <linearGradient id="ptrGrad" x1="18" y1="2" x2="18" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fde047"/>
+                  <stop offset="1" stop-color="#f43f5e"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <!-- Canvas -->
+          <canvas id="wheel-canvas" class="relative z-10 w-full h-full rounded-full shadow-2xl shadow-black/50"></canvas>
+          <!-- Center Spin Hub -->
+          <button
+            type="button"
+            id="wheel-center-btn"
+            onclick="spinWheel()"
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-amber-300 via-yellow-500 to-rose-500 border-4 border-white shadow-xl shadow-black/50 flex flex-col items-center justify-center text-white font-extrabold text-xs sm:text-sm tracking-wide hover:scale-105 active:scale-95 transition"
+          >
+            <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+            <span class="text-[10px] leading-none mt-0.5">QUAY</span>
+          </button>
+        </div>
+
+        <!-- Result Banner -->
+        <div id="spin-result-box" class="w-full mt-4 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-black/35 border border-dashed border-slate-300 dark:border-white/15 text-center text-sm font-bold text-slate-600 dark:text-slate-300 min-h-[52px] flex items-center justify-center">
+          Nhấn QUAY để thử vận may săn 1.000.000 đ! 🍀
+        </div>
+
+        <button
+          type="button"
+          id="spin-btn"
+          onclick="spinWheel()"
+          class="btn-shimmer mt-4 w-full py-4 px-6 rounded-2xl font-extrabold text-base text-white bg-gradient-to-r from-amber-500 via-rose-500 to-fuchsia-500 hover:brightness-110 active:scale-[0.98] transition shadow-xl shadow-rose-500/25 flex items-center justify-center gap-2"
+        >
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+          <span id="spin-btn-text">Quay Ngay</span>
+        </button>
+      </div>
+
+      <!-- Reward Wallet Card -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="glass-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
+                <i data-lucide="gift" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base">Ví Thưởng Vòng Quay</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Tự động lưu lại số tiền đã nhận</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-500 text-[10px] font-bold">Min 50K</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-500/10 via-rose-500/10 to-fuchsia-500/10 border border-amber-500/20">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Số dư ví thưởng hiện tại</p>
+            <p id="reward-balance-display" class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-500 to-fuchsia-400 mt-1">0 đ</p>
+          </div>
+
+          <!-- Progress to 50k -->
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1.5">
+              <span class="text-slate-500 dark:text-slate-400">Tiến độ mở khóa rút tiền</span>
+              <span id="reward-progress-text" class="text-amber-500">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+              <div id="reward-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-fuchsia-500 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <p id="reward-hint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">Cần thêm 50.000 đ nữa để rút về MoMo.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-white/5">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Tổng đã quay được</p>
+              <p id="reward-total-earned" class="font-extrabold text-sm mt-0.5">0 đ</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100/70 dark:bg-white/5">
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Số lượt đã quay</p>
+              <p id="reward-spin-count" class="font-extrabold text-sm mt-0.5">0 lượt</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="withdraw-reward-btn"
+            onclick="withdrawRewardBalance()"
+            disabled
+            class="w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 active:scale-[0.98] transition shadow-lg shadow-emerald-500/20 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none flex items-center justify-center gap-2"
+          >
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            Rút Tiền Thưởng Về MoMo
+          </button>
+        </div>
+
+        <div class="glass-panel rounded-3xl p-5">
+          <h4 class="font-extrabold text-sm mb-2 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-teal-400"></i>
+            Thể lệ Vòng Quay
+          </h4>
+          <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 leading-relaxed">
+            <li>• Phần thưởng từ <b>1.000 đ</b> đến <b>10.000 đ</b> và giải đặc biệt <b>1.000.000 đ</b>.</li>
+            <li>• Tiền trúng thưởng tự động cộng dồn vào <b>Ví Thưởng</b>.</li>
+            <li>• Khi đạt tối thiểu <b>50.000 đ</b>, nút rút tiền sẽ mở khóa và gửi thông báo thẳng về Telegram.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORY -->
+    <section id="tab-history" class="hidden space-y-5">
+      <div class="glass-panel rounded-3xl p-5 md:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 class="text-lg md:text-xl font-extrabold">Lịch Sử Giao Dịch</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Bấm vào từng mục để xem lại hóa đơn điện tử</p>
+          </div>
+          <button
+            id="clear-history-btn"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-500 bg-rose-500/10 hover:bg-rose-500 hover:text-white transition flex items-center gap-1.5"
+          >
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            Xóa tất cả
+          </button>
+        </div>
+
+        <div id="history-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-panel border-t border-white/10 px-4 py-2.5 flex items-center justify-around">
+    <button data-tab="withdraw" class="mobile-nav-btn flex flex-col items-center gap-1 text-rose-500">
+      <i data-lucide="wallet" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Rút tiền</span>
+    </button>
+    <button data-tab="wheel" class="mobile-nav-btn flex flex-col items-center gap-1 text-slate-400">
+      <i data-lucide="sparkles" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Vòng quay</span>
+    </button>
+    <button data-tab="history" class="mobile-nav-btn flex flex-col items-center gap-1 text-slate-400">
+      <i data-lucide="history" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Lịch sử</span>
+    </button>
+    <button onclick="openSettingsModal()" class="flex flex-col items-center gap-1 text-slate-400">
+      <i data-lucide="settings" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Cài đặt</span>
+    </button>
+  </nav>
+
+  <!-- E-RECEIPT MODAL -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="animate-pop w-full max-w-sm bg-white dark:bg-[#14131f] text-slate-900 dark:text-white rounded-3xl p-6 shadow-2xl border border-slate-200/70 dark:border-white/10 relative">
+      <button onclick="closeReceiptModal()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 animate-float">
+          <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
+        </div>
+        <h3 class="text-xl font-extrabold">Hóa Đơn Điện Tử</h3>
+        <p id="receipt-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Thông báo đã gửi tới @TunDeveloped_bot</p>
+      </div>
+
+      <div class="bg-slate-50 dark:bg-black/35 rounded-2xl p-4 space-y-2.5 text-sm border border-dashed border-slate-300 dark:border-white/15">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400 text-xs">Mã giao dịch</span>
+          <span id="receipt-code" class="font-mono text-xs font-bold text-teal-600 dark:text-teal-300">#TD000000</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400 text-xs">Số tiền</span>
+          <span id="receipt-amount" class="font-extrabold text-rose-500 text-base">0 đ</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400 text-xs">Lý do</span>
+          <span id="receipt-category" class="font-bold text-xs">🧋 Trà sữa</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400 text-xs">MoMo nhận</span>
+          <span id="receipt-phone" class="font-semibold text-xs">Chưa nhập</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500 dark:text-slate-400 text-xs">Thời gian</span>
+          <span id="receipt-time" class="font-medium text-[11px]">--:--</span>
+        </div>
+        <div class="pt-2 border-t border-slate-200 dark:border-white/10">
+          <p class="text-[11px] text-slate-400 mb-0.5">Lời nhắn:</p>
+          <p id="receipt-note" class="text-xs italic font-medium text-slate-700 dark:text-slate-200">Không có lời nhắn</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mt-5">
+        <button id="copy-receipt-btn" class="py-3 px-4 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 transition flex items-center justify-center gap-1.5">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Sao chép bill
+        </button>
+        <button onclick="closeReceiptModal()" class="py-3 px-4 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-fuchsia-500 hover:brightness-110 transition">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="animate-pop w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-[#14131f] text-slate-900 dark:text-white rounded-3xl p-6 shadow-2xl border border-slate-200/70 dark:border-white/10">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-xl bg-rose-500/15 text-rose-500">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">Cài đặt Bot &amp; Thẻ VIP</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">𝑻𝒖𝒏 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒅 𝑲𝒊𝒏𝒈👑 (@TunDeveloped_bot)</p>
+          </div>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Tên App / Ngân hàng</label>
+          <input id="cfg-acct-name" type="text" class="w-full bg-slate-100 dark:bg-black/35 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Tên chủ thẻ VIP</label>
+          <input id="cfg-card-holder" type="text" class="w-full bg-slate-100 dark:bg-black/35 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Hạn mức hiển thị</label>
+          <input id="cfg-balance" type="text" placeholder="Không giới hạn ❤️" class="w-full bg-slate-100 dark:bg-black/35 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-rose-500" />
+        </div>
+        <hr class="border-slate-200 dark:border-white/10" />
+        <div>
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Telegram BOT_TOKEN</label>
+          <input id="cfg-bot-token" type="text" class="w-full font-mono text-xs bg-slate-100 dark:bg-black/35 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Telegram CHAT_ID</label>
+          <input id="cfg-chat-id" type="text" class="w-full font-mono text-xs bg-slate-100 dark:bg-black/35 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 outline-none focus:border-rose-500" />
+        </div>
+
+        <button type="button" id="test-telegram-btn" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-sky-500 bg-sky-500/10 hover:bg-sky-500 hover:text-white transition flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          Gửi tin nhắn test Telegram
+        </button>
+
+        <div class="flex gap-2.5 pt-2">
+          <button onclick="resetDefaultConfig()" class="flex-1 py-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 transition">
+            Mặc định
+          </button>
+          <button onclick="saveSettings()" class="flex-[2] py-3 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-fuchsia-500 hover:brightness-110 transition">
+            Lưu cài đặt
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script>
+    const DEFAULT_CONFIG = {
+      BOT_TOKEN: '8562127504:AAFMvTS-sGn95rlgy64P5K56RUpR5QEHVvM',
+      CHAT_ID: '8580769327',
+      ACCT_NAME: 'Ngân hàng & Tun Developed',
+      BOT_NAME: '𝑻𝒖𝒏 𝑫𝒆𝒗𝒆𝒍𝒐𝒑𝒆𝒅 𝑲𝒊𝒏𝒈👑',
+      CARD_HOLDER: 'Em Yêu / Người Yêu',
+      BALANCE_TEXT: 'Không giới hạn ❤️'
+    };
+
+    const STORAGE_KEYS = {
+      CONFIG: 'tun_bank_v2_config',
+      HISTORY: 'tun_bank_v2_history',
+      MOMO_PHONE: 'tun_bank_v2_momo',
+      THEME: 'tun_bank_v2_theme',
+      SOUND: 'tun_bank_v2_sound',
+      REWARD: 'tun_bank_v2_reward'
+    };
+
+    const MIN_REWARD_WITHDRAW = 50000;
+
+    let config = loadConfig();
+    let historyList = loadHistory();
+    let rewardState = loadRewardState();
+    let selectedCategory = 'Trà sữa';
+    let selectedEmoji = '🧋';
+    let isBalanceHidden = false;
+    let soundEnabled = localStorage.getItem(STORAGE_KEYS.SOUND) !== 'false';
+    let lastReceiptText = '';
+
+    // Splash Screen Hide
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splash-screen');
+        if (splash) splash.classList.add('hide');
+      }, 1550);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initTheme();
+      initSoundToggle();
+      applyConfigToUI();
+      loadSavedPhone();
+      renderHistory();
+      updateStats();
+      updateRewardUI();
+      init3DCardEffect();
+      bindEvents();
+      initWheelCanvas();
+    });
+
+    function loadConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CONFIG);
+        if (saved) return { ...DEFAULT_CONFIG, ...JSON.parse(saved) };
+      } catch (e) {}
+      return { ...DEFAULT_CONFIG };
+    }
+
+    function loadHistory() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        return saved ? JSON.parse(saved) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function loadRewardState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.REWARD);
+        if (saved) return { balance: 0, totalEarned: 0, spins: 0, ...JSON.parse(saved) };
+      } catch (e) {}
+      return { balance: 0, totalEarned: 0, spins: 0 };
+    }
+
+    function saveRewardState() {
+      localStorage.setItem(STORAGE_KEYS.REWARD, JSON.stringify(rewardState));
+    }
+
+    function saveHistory() {
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyList));
+    }
+
+    function applyConfigToUI() {
+      document.getElementById('header-acct-name').textContent = config.ACCT_NAME;
+      document.getElementById('card-brand-name').textContent = config.ACCT_NAME;
+      document.getElementById('card-holder-display').textContent = config.CARD_HOLDER || 'Em Yêu';
+      updateBalanceDisplay();
+    }
+
+    function updateBalanceDisplay() {
+      const el = document.getElementById('card-balance-display');
+      const eye = document.getElementById('balance-eye-icon');
+      if (isBalanceHidden) {
+        el.textContent = '••••••••••';
+        eye.setAttribute('data-lucide', 'eye-off');
+      } else {
+        el.textContent = config.BALANCE_TEXT || 'Không giới hạn ❤️';
+        eye.setAttribute('data-lucide', 'eye');
+      }
+      lucide.createIcons();
+    }
+
+    function loadSavedPhone() {
+      const saved = localStorage.getItem(STORAGE_KEYS.MOMO_PHONE);
+      if (saved) document.getElementById('momo-phone').value = saved;
+    }
+
+    // --- Theme & Sound ---
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      const isDark = saved ? saved === 'dark' : true;
+      document.documentElement.classList.toggle('dark', isDark);
+      updateThemeIcon(isDark);
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const nowDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', nowDark);
+        localStorage.setItem(STORAGE_KEYS.THEME, nowDark ? 'dark' : 'light');
+        updateThemeIcon(nowDark);
+      });
+    }
+
+    function updateThemeIcon(isDark) {
+      document.getElementById('theme-icon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    function initSoundToggle() {
+      const updateIcon = () => {
+        document.getElementById('sound-icon').setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+        lucide.createIcons();
+      };
+      updateIcon();
+      document.getElementById('sound-toggle').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem(STORAGE_KEYS.SOUND, soundEnabled);
+        updateIcon();
+        showToast(soundEnabled ? 'Đã bật âm thanh thông báo' : 'Đã tắt âm thanh', 'info');
+      });
+    }
+
+    function playLuxuryTing() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const notes = [587.33, 880, 1174.66];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + idx * 0.07 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.07 + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.07);
+          osc.stop(ctx.currentTime + idx * 0.07 + 0.55);
+        });
+      } catch (e) {}
+    }
+
+    function playWheelTick() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(920, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.03);
+        gain.gain.setValueAtTime(0.045, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.04);
+      } catch (e) {}
+    }
+
+    function playNearMissSound() {
+      if (!soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(310, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(165, ctx.currentTime + 0.45);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.48);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    // --- 3D Card Mouse & Touch Tilt ---
+    function init3DCardEffect() {
+      const card = document.getElementById('vip-card');
+      const setTilt = (clientX, clientY) => {
+        const rect = card.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const rotateX = ((y / rect.height) - 0.5) * -15;
+        const rotateY = ((x / rect.width) - 0.5) * 15;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      };
+      const resetTilt = () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+      };
+
+      card.addEventListener('mousemove', (e) => setTilt(e.clientX, e.clientY));
+      card.addEventListener('mouseleave', resetTilt);
+      card.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) setTilt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      card.addEventListener('touchend', resetTilt);
+    }
+
+    // --- Helpers ---
+    function formatVND(num) {
+      return new Intl.NumberFormat('vi-VN').format(num) + ' đ';
+    }
+
+    function parseAmount(str) {
+      return parseInt(String(str).replace(/[^\d]/g, ''), 10) || 0;
+    }
+
+    function generateTxCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = 'TD-';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return code;
+    }
+
+    function getVietnamTimeString() {
+      return new Intl.DateTimeFormat('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(new Date());
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // --- Events ---
+    function bindEvents() {
+      document.getElementById('toggle-balance-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        isBalanceHidden = !isBalanceHidden;
+        updateBalanceDisplay();
+      });
+
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      const amountInput = document.getElementById('amount-input');
+      amountInput.addEventListener('input', () => {
+        const num = parseAmount(amountInput.value);
+        amountInput.value = num > 0 ? new Intl.NumberFormat('vi-VN').format(num) : '';
+      });
+
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const val = parseInt(chip.getAttribute('data-amount'), 10);
+          amountInput.value = new Intl.NumberFormat('vi-VN').format(val);
+        });
+      });
+
+      document.getElementById('preset-all').addEventListener('click', () => {
+        amountInput.value = new Intl.NumberFormat('vi-VN').format(2000000);
+        document.getElementById('note-input').value = 'Cho em rút hết trái tim và ví tiền của anh nhé ❤️';
+        spawnFloatingHearts(6);
+      });
+
+      document.querySelectorAll('.cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cat-btn').forEach((b) => {
+            b.className = 'cat-btn p-2.5 rounded-2xl border border-slate-200/70 dark:border-white/10 bg-white/50 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-rose-400 flex flex-col items-center gap-1 transition active:scale-95';
+          });
+          btn.className = 'cat-btn p-2.5 rounded-2xl border border-rose-500 bg-rose-500/15 text-rose-600 dark:text-rose-300 flex flex-col items-center gap-1 transition active:scale-95';
+          selectedCategory = btn.getAttribute('data-category');
+          selectedEmoji = btn.getAttribute('data-emoji');
+        });
+      });
+
+      document.getElementById('withdraw-form').addEventListener('submit', handleWithdrawSubmit);
+
+      document.getElementById('clear-history-btn').addEventListener('click', () => {
+        if (historyList.length === 0) return;
+        historyList = [];
+        saveHistory();
+        renderHistory();
+        updateStats();
+        showToast('Đã xóa toàn bộ lịch sử giao dịch', 'info');
+      });
+
+      document.getElementById('copy-receipt-btn').addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = lastReceiptText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Đã sao chép hóa đơn!', 'success');
+      });
+
+      document.getElementById('test-telegram-btn').addEventListener('click', testTelegramConnection);
+    }
+
+    function switchTab(tabName) {
+      document.getElementById('tab-withdraw').classList.toggle('hidden', tabName !== 'withdraw');
+      document.getElementById('tab-wheel').classList.toggle('hidden', tabName !== 'wheel');
+      document.getElementById('tab-history').classList.toggle('hidden', tabName !== 'history');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = active
+          ? 'tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-500 text-white shadow-md shadow-rose-500/25'
+          : 'tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-white/40 dark:hover:bg-white/5';
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('text-rose-500', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
+
+      if (tabName === 'wheel') drawWheel();
+    }
+
+    // --- LUCKY WHEEL (High-DPI Crisp + Long Suspense + Near-Miss 1M) ---
+    const WHEEL_PRIZES = [
+      { label: '1.000đ', value: 1000, bg1: '#1e1b4b', bg2: '#312e81' },
+      { label: '2.000đ', value: 2000, bg1: '#4c1d95', bg2: '#6d28d9' },
+      { label: '3.000đ', value: 3000, bg1: '#0f172a', bg2: '#1e293b' },
+      { label: '4.000đ', value: 4000, bg1: '#831843', bg2: '#be185d' },
+      { label: '5.000đ', value: 5000, bg1: '#064e3b', bg2: '#047857' },
+      { label: '1.000.000đ', value: 1000000, bg1: '#f59e0b', bg2: '#d97706', jackpot: true }, // index 5
+      { label: '6.000đ', value: 6000, bg1: '#1e3a8a', bg2: '#1d4ed8' },
+      { label: '7.000đ', value: 7000, bg1: '#701a75', bg2: '#a21caf' },
+      { label: '8.000đ', value: 8000, bg1: '#115e59', bg2: '#0f766e' },
+      { label: '9.000đ', value: 9000, bg1: '#3b0764', bg2: '#581c87' },
+      { label: '10.000đ', value: 10000, bg1: '#9f1239', bg2: '#e11d48' }
+    ];
+
+    let wheelCanvas, wheelCtx, wheelSize = 360;
+    let wheelAngle = 0;
+    let isSpinning = false;
+    let lastTickIndex = -1;
+    let ledPhase = 0;
+
+    function initWheelCanvas() {
+      wheelCanvas = document.getElementById('wheel-canvas');
+      wheelCtx = wheelCanvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 2, 3);
+      wheelSize = 360;
+      wheelCanvas.width = wheelSize * dpr;
+      wheelCanvas.height = wheelSize * dpr;
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel();
+    }
+
+    function drawWheel() {
+      if (!wheelCtx) return;
+      const cx = wheelSize / 2;
+      const cy = wheelSize / 2;
+      const outerR = wheelSize / 2 - 4;
+      const rimWidth = 14;
+      const r = outerR - rimWidth;
+      const count = WHEEL_PRIZES.length;
+      const slice = (Math.PI * 2) / count;
+
+      wheelCtx.clearRect(0, 0, wheelSize, wheelSize);
+
+      // Outer metallic rim
+      const rimGrad = wheelCtx.createLinearGradient(0, 0, wheelSize, wheelSize);
+      rimGrad.addColorStop(0, '#fde047');
+      rimGrad.addColorStop(0.5, '#f43f5e');
+      rimGrad.addColorStop(1, '#2dd4bf');
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, outerR, 0, Math.PI * 2);
+      wheelCtx.fillStyle = rimGrad;
+      wheelCtx.fill();
+
+      // Inner dark ring
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, r + 3, 0, Math.PI * 2);
+      wheelCtx.fillStyle = '#090910';
+      wheelCtx.fill();
+
+      // Draw slices
+      for (let i = 0; i < count; i++) {
+        const p = WHEEL_PRIZES[i];
+        const a0 = wheelAngle + i * slice;
+        const a1 = a0 + slice;
+
+        const g = wheelCtx.createRadialGradient(cx, cy, 18, cx, cy, r);
+        g.addColorStop(0, p.bg1);
+        g.addColorStop(1, p.bg2);
+
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(cx, cy);
+        wheelCtx.arc(cx, cy, r, a0, a1);
+        wheelCtx.closePath();
+        wheelCtx.fillStyle = g;
+        wheelCtx.fill();
+
+        wheelCtx.lineWidth = p.jackpot ? 2.5 : 1.2;
+        wheelCtx.strokeStyle = p.jackpot ? '#fef08a' : 'rgba(255,255,255,0.22)';
+        wheelCtx.stroke();
+
+        // Text
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(a0 + slice / 2);
+        wheelCtx.textAlign = 'right';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.fillStyle = p.jackpot ? '#fffbeb' : '#ffffff';
+        wheelCtx.font = p.jackpot ? '800 13px "Plus Jakarta Sans", sans-serif' : '700 14px "Plus Jakarta Sans", sans-serif';
+        wheelCtx.shadowColor = 'rgba(0,0,0,0.65)';
+        wheelCtx.shadowBlur = 4;
+        wheelCtx.fillText(p.jackpot ? '👑 1.000.000đ' : p.label, r - 14, 0);
+        wheelCtx.restore();
+      }
+
+      // Glowing LED dots around rim
+      const dotCount = 22;
+      for (let i = 0; i < dotCount; i++) {
+        const a = (i / dotCount) * Math.PI * 2;
+        const dx = cx + Math.cos(a) * (outerR - rimWidth / 2);
+        const dy = cy + Math.sin(a) * (outerR - rimWidth / 2);
+        const lit = (i + ledPhase) % 2 === 0;
+        wheelCtx.beginPath();
+        wheelCtx.arc(dx, dy, lit ? 3.2 : 2.3, 0, Math.PI * 2);
+        wheelCtx.fillStyle = lit ? '#fef9c3' : 'rgba(255,255,255,0.45)';
+        wheelCtx.fill();
+      }
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      isSpinning = true;
+      document.getElementById('spin-btn').disabled = true;
+      document.getElementById('wheel-center-btn').disabled = true;
+      document.getElementById('spin-btn-text').textContent = 'Đang quay hồi hộp...';
+      document.getElementById('spin-result-box').innerHTML = '💓 Kim đang lao nhanh... chuẩn bị nín thở nha!';
+
+      const count = WHEEL_PRIZES.length;
+      const slice = (Math.PI * 2) / count;
+      const jackpotIndex = 5;
+
+      // Xác suất trúng 1.000.000đ: ~0.1% (0.001)
+      const hitJackpot = Math.random() < 0.001;
+      let targetIndex;
+      let isNearMiss = false;
+
+      if (hitJackpot) {
+        targetIndex = jackpotIndex;
+      } else {
+        // 65% tạo pha "suýt dính 1.000.000đ rồi lướt qua" gây tức
+        if (Math.random() < 0.65) {
+          isNearMiss = true;
+          targetIndex = Math.random() < 0.5 ? 6 : 4; // Sát rạt 2 bên ô 1.000.000đ
+        } else {
+          const normalPool = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10];
+          targetIndex = normalPool[Math.floor(Math.random() * normalPool.length)];
+        }
+      }
+
+      const pointerAngle = -Math.PI / 2;
+      const offsetInSlice = isNearMiss
+        ? (targetIndex === 6 ? 0.09 : slice - 0.09)
+        : slice * (0.28 + Math.random() * 0.44);
+
+      const desiredMod = ((pointerAngle - (targetIndex * slice + offsetInSlice)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      const currentMod = ((wheelAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      let delta = desiredMod - currentMod;
+      if (delta <= 0) delta += Math.PI * 2;
+
+      // Quay lâu & hồi hộp: 9 vòng đầy đủ + kéo dài 7.6 giây
+      const totalRotation = Math.PI * 2 * 9 + delta;
+      const startAngle = wheelAngle;
+      const duration = isNearMiss ? 7800 : 7200;
+      const startTime = performance.now();
+      const pointerEl = document.getElementById('wheel-pointer');
+      let ledTimer = 0;
+
+      function animateSpin(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / duration);
+        // Easing cực mượt, hãm phanh chậm dần ở 2 giây cuối
+        const eased = 1 - Math.pow(1 - t, 4.5);
+        wheelAngle = startAngle + totalRotation * eased;
+
+        // LED blink
+        if (elapsed - ledTimer > 120) {
+          ledPhase++;
+          ledTimer = elapsed;
+        }
+
+        // Tick sound & pointer bounce khi qua vạch
+        const norm = ((pointerAngle - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const curIdx = Math.floor(norm / slice);
+        if (curIdx !== lastTickIndex) {
+          lastTickIndex = curIdx;
+          playWheelTick();
+          pointerEl.classList.add('tick');
+          setTimeout(() => pointerEl.classList.remove('tick'), 65);
+        }
+
+        drawWheel();
+
+        if (t < 1) {
+          requestAnimationFrame(animateSpin);
+          return;
+        }
+
+        // Done
+        const prize = WHEEL_PRIZES[targetIndex];
+        rewardState.balance += prize.value;
+        rewardState.totalEarned += prize.value;
+        rewardState.spins += 1;
+        saveRewardState();
+        updateRewardUI();
+
+        const box = document.getElementById('spin-result-box');
+        if (prize.jackpot) {
+          playLuxuryTing();
+          triggerConfetti();
+          spawnFloatingHearts(22);
+          box.innerHTML = `<span class="text-amber-400">🎉 KHÔNG THỂ TIN ĐƯỢC! BẠN ĐÃ TRÚNG 1.000.000 đ!!</span>`;
+        } else if (isNearMiss) {
+          playNearMissSound();
+          box.innerHTML = `<span class="text-rose-400">😤 Suýt chút nữa là dính 1.000.000 đ rồi!! Lướt qua nhận <b>${formatVND(prize.value)}</b> nha!</span>`;
+          showToast(`Suýt trúng 1.000.000 đ! Bạn nhận ${formatVND(prize.value)}`, 'info');
+        } else {
+          playLuxuryTing();
+          box.innerHTML = `<span class="text-emerald-400">✨ Chúc mừng! Bạn nhận được <b>${formatVND(prize.value)}</b> vào ví thưởng!</span>`;
+        }
+
+        isSpinning = false;
+        document.getElementById('spin-btn').disabled = false;
+        document.getElementById('wheel-center-btn').disabled = false;
+        document.getElementById('spin-btn-text').textContent = 'Quay Tiếp';
+      }
+
+      requestAnimationFrame(animateSpin);
+    }
+
+    function updateRewardUI() {
+      document.getElementById('reward-balance-display').textContent = formatVND(rewardState.balance);
+      document.getElementById('reward-total-earned').textContent = formatVND(rewardState.totalEarned);
+      document.getElementById('reward-spin-count').textContent = `${rewardState.spins} lượt`;
+
+      const pct = Math.min(100, Math.round((rewardState.balance / MIN_REWARD_WITHDRAW) * 100));
+      document.getElementById('reward-progress-bar').style.width = pct + '%';
+      document.getElementById('reward-progress-text').textContent = `${pct}%`;
+
+      const remain = Math.max(0, MIN_REWARD_WITHDRAW - rewardState.balance);
+      document.getElementById('reward-hint').textContent = remain > 0
+        ? `Cần thêm ${formatVND(remain)} nữa để rút về MoMo.`
+        : '✅ Đã đủ điều kiện! Bạn có thể rút tiền thưởng ngay.';
+
+      document.getElementById('withdraw-reward-btn').disabled = rewardState.balance < MIN_REWARD_WITHDRAW;
+    }
+
+    async function withdrawRewardBalance() {
+      if (rewardState.balance < MIN_REWARD_WITHDRAW) {
+        showToast('Cần tích lũy tối thiểu 50.000 đ để rút!', 'error');
+        return;
+      }
+
+      let phone = document.getElementById('momo-phone').value.trim() || localStorage.getItem(STORAGE_KEYS.MOMO_PHONE) || '';
+      if (!phone) {
+        phone = prompt('Nhập số điện thoại MoMo nhận tiền thưởng:') || '';
+        phone = phone.trim();
+      }
+      if (!phone) return;
+      localStorage.setItem(STORAGE_KEYS.MOMO_PHONE, phone);
+      document.getElementById('momo-phone').value = phone;
+
+      const amount = rewardState.balance;
+      const txCode = generateTxCode();
+      const timeStr = getVietnamTimeString();
+      const btn = document.getElementById('withdraw-reward-btn');
+      btn.disabled = true;
+      btn.textContent = 'Đang gửi yêu cầu...';
+
+      const telegramHtml = [
+        `🎁 <b>RÚT VÍ THƯỞNG VÒNG QUAY - ${escapeHtml(config.ACCT_NAME)}</b>`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `🔖 <b>Mã GD:</b> <code>${txCode}</code>`,
+        `💰 <b>Số tiền thưởng:</b> <code>${escapeHtml(formatVND(amount))}</code>`,
+        `📱 <b>MoMo nhận:</b> <code>${escapeHtml(phone)}</code>`,
+        `⏰ <b>Thời gian:</b> ${escapeHtml(timeStr)}`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `🎰 <i>Rút từ tổng ${rewardState.spins} lượt quay may mắn!</i>`
+      ].join('\n');
+
+      try {
+        await sendTelegramMessage(telegramHtml, config.BOT_TOKEN, config.CHAT_ID);
+
+        const record = {
+          id: Date.now(),
+          code: txCode,
+          amount,
+          category: 'Ví Thưởng Vòng Quay',
+          emoji: '🎁',
+          phone,
+          note: `Rút tiền thưởng tích lũy (${rewardState.spins} lượt quay)`,
+          time: timeStr
+        };
+        historyList.unshift(record);
+        saveHistory();
+        renderHistory();
+        updateStats();
+
+        rewardState.balance = 0;
+        saveRewardState();
+        updateRewardUI();
+
+        playLuxuryTing();
+        triggerConfetti();
+        spawnFloatingHearts(14);
+        openReceiptModal(record, false);
+      } catch (err) {
+        showToast(`Lỗi gửi Telegram: ${err.message}`, 'error');
+      } finally {
+        btn.innerHTML = '<i data-lucide="wallet" class="w-4 h-4"></i> Rút Tiền Thưởng Về MoMo';
+        btn.disabled = rewardState.balance < MIN_REWARD_WITHDRAW;
+        lucide.createIcons();
+      }
+    }
+
+    // --- Telegram API ---
+    async function sendTelegramMessage(htmlText, botToken, chatId) {
+      const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: htmlText,
+          parse_mode: 'HTML'
+        })
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) {
+        throw new Error(data.description || 'Không thể gửi tin nhắn Telegram');
+      }
+      return data;
+    }
+
+    async function handleWithdrawSubmit(e) {
+      e.preventDefault();
+      const amount = parseAmount(document.getElementById('amount-input').value);
+      const phone = document.getElementById('momo-phone').value.trim();
+      const note = document.getElementById('note-input').value.trim();
+
+      if (amount <= 0) {
+        showToast('Vui lòng nhập số tiền cần rút nhé!', 'error');
+        document.getElementById('amount-input').focus();
+        return;
+      }
+
+      if (phone) localStorage.setItem(STORAGE_KEYS.MOMO_PHONE, phone);
+
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      const submitIcon = document.getElementById('submit-icon');
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-80', 'cursor-wait');
+      submitText.textContent = 'Đang gửi tới Telegram...';
+      submitIcon.setAttribute('data-lucide', 'loader-2');
+      submitIcon.classList.add('animate-spin');
+      lucide.createIcons();
+
+      const txCode = generateTxCode();
+      const timeStr = getVietnamTimeString();
+      const formattedAmount = formatVND(amount);
+
+      const telegramHtml = [
+        `👑 <b>YÊU CẦU RÚT TIỀN - ${escapeHtml(config.ACCT_NAME)}</b>`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `🔖 <b>Mã GD:</b> <code>${txCode}</code>`,
+        `💰 <b>Số tiền:</b> <code>${escapeHtml(formattedAmount)}</code>`,
+        `🏷 <b>Lý do:</b> ${selectedEmoji} ${escapeHtml(selectedCategory)}`,
+        `📱 <b>MoMo nhận:</b> <code>${escapeHtml(phone || 'Chưa nhập')}</code>`,
+        `💌 <b>Lời nhắn:</b> ${escapeHtml(note || 'Không có lời nhắn')}`,
+        `⏰ <b>Thời gian:</b> ${escapeHtml(timeStr)}`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `❤️ <i>${escapeHtml(config.BOT_NAME)} báo tin để anh chuyển MoMo ngay!</i>`
+      ].join('\n');
+
+      try {
+        await sendTelegramMessage(telegramHtml, config.BOT_TOKEN, config.CHAT_ID);
+
+        const record = {
+          id: Date.now(),
+          code: txCode,
+          amount,
+          category: selectedCategory,
+          emoji: selectedEmoji,
+          phone: phone || 'Chưa nhập',
+          note: note || 'Không có lời nhắn',
+          time: timeStr
+        };
+        historyList.unshift(record);
+        saveHistory();
+        renderHistory();
+        updateStats();
+
+        playLuxuryTing();
+        triggerConfetti();
+        spawnFloatingHearts(10);
+        openReceiptModal(record, false);
+
+        document.getElementById('amount-input').value = '';
+        document.getElementById('note-input').value = '';
+      } catch (err) {
+        showToast(`Lỗi gửi Telegram: ${err.message}`, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-80', 'cursor-wait');
+        submitText.textContent = 'Gửi Yêu Cầu Rút Tiền';
+        submitIcon.setAttribute('data-lucide', 'send');
+        submitIcon.classList.remove('animate-spin');
+        lucide.createIcons();
+      }
+    }
+
+    async function testTelegramConnection() {
+      const token = document.getElementById('cfg-bot-token').value.trim();
+      const chatId = document.getElementById('cfg-chat-id').value.trim();
+      const acct = document.getElementById('cfg-acct-name').value.trim() || config.ACCT_NAME;
+
+      if (!token || !chatId) {
+        showToast('Vui lòng nhập đầy đủ BOT_TOKEN và CHAT_ID', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('test-telegram-btn');
+      btn.disabled = true;
+      btn.textContent = 'Đang kiểm tra kết nối...';
+
+      try {
+        const msg = `✅ <b>Kết nối thành công!</b>\n👑 <b>${escapeHtml(acct)}</b> đã kết nối với <b>${escapeHtml(config.BOT_NAME)}</b>\n⏰ ${escapeHtml(getVietnamTimeString())}`;
+        await sendTelegramMessage(msg, token, chatId);
+        showToast('Gửi tin nhắn test thành công! Kiểm tra Telegram nhé.', 'success');
+        playLuxuryTing();
+      } catch (err) {
+        showToast(`Kết nối thất bại: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Gửi tin nhắn test Telegram';
+        lucide.createIcons();
+      }
+    }
+
+    // --- History & Stats ---
+    function renderHistory() {
+      const container = document.getElementById('history-list');
+      const badge = document.getElementById('history-badge');
+
+      if (historyList.length > 0) {
+        badge.textContent = historyList.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (historyList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-slate-400 dark:text-slate-500">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center">
+              <i data-lucide="inbox" class="w-8 h-8"></i>
+            </div>
+            <p class="font-bold text-sm">Chưa có giao dịch nào</p>
+            <p class="text-xs mt-1">Các yêu cầu rút tiền sẽ được lưu tự động tại đây</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = historyList.map((item) => `
+        <div onclick="viewHistoryReceipt(${item.id})" class="group cursor-pointer flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/60 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 hover:border-rose-500/40 transition">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-2xl bg-rose-500/10 flex items-center justify-center text-xl shrink-0">
+              ${item.emoji}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <p class="font-bold text-sm truncate">${escapeHtml(item.category)}</p>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-600 dark:text-teal-300 font-bold">${escapeHtml(item.code || 'TD')}</span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">"${escapeHtml(item.note)}"</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(item.time)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <p class="font-extrabold text-sm md:text-base text-rose-500">-${formatVND(item.amount)}</p>
+            <button onclick="deleteHistoryItem(event, ${item.id})" title="Xóa mục này" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function viewHistoryReceipt(id) {
+      const record = historyList.find((item) => item.id === id);
+      if (record) openReceiptModal(record, true);
+    }
+
+    function deleteHistoryItem(e, id) {
+      e.stopPropagation();
+      historyList = historyList.filter((item) => item.id !== id);
+      saveHistory();
+      renderHistory();
+      updateStats();
+      showToast('Đã xóa giao dịch', 'info');
+    }
+
+    function updateStats() {
+      const total = historyList.reduce((sum, item) => sum + (item.amount || 0), 0);
+      document.getElementById('stat-total-amount').textContent = formatVND(total);
+      document.getElementById('stat-total-count').textContent = `${historyList.length} lần`;
+    }
+
+    // --- Modals ---
+    function openReceiptModal(record, isReview) {
+      document.getElementById('receipt-subtitle').textContent = isReview
+        ? 'Xem lại hóa đơn điện tử'
+        : 'Thông báo đã gửi tới @TunDeveloped_bot';
+      document.getElementById('receipt-code').textContent = `#${record.code || 'TD'}`;
+      document.getElementById('receipt-amount').textContent = formatVND(record.amount);
+      document.getElementById('receipt-category').textContent = `${record.emoji} ${record.category}`;
+      document.getElementById('receipt-phone').textContent = record.phone || 'Chưa nhập';
+      document.getElementById('receipt-time').textContent = record.time;
+      document.getElementById('receipt-note').textContent = record.note;
+
+      lastReceiptText = `👑 HÓA ĐƠN - ${config.ACCT_NAME}\n🔖 Mã GD: ${record.code}\n💰 Số tiền: ${formatVND(record.amount)}\n🏷 Lý do: ${record.emoji} ${record.category}\n📱 MoMo: ${record.phone}\n💌 Lời nhắn: ${record.note}\n⏰ Thời gian: ${record.time}`;
+
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('cfg-acct-name').value = config.ACCT_NAME;
+      document.getElementById('cfg-card-holder').value = config.CARD_HOLDER;
+      document.getElementById('cfg-balance').value = config.BALANCE_TEXT;
+      document.getElementById('cfg-bot-token').value = config.BOT_TOKEN;
+      document.getElementById('cfg-chat-id').value = config.CHAT_ID;
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettings() {
+      config = {
+        ...config,
+        ACCT_NAME: document.getElementById('cfg-acct-name').value.trim() || DEFAULT_CONFIG.ACCT_NAME,
+        CARD_HOLDER: document.getElementById('cfg-card-holder').value.trim() || DEFAULT_CONFIG.CARD_HOLDER,
+        BALANCE_TEXT: document.getElementById('cfg-balance').value.trim() || 'Không giới hạn ❤️',
+        BOT_TOKEN: document.getElementById('cfg-bot-token').value.trim() || DEFAULT_CONFIG.BOT_TOKEN,
+        CHAT_ID: document.getElementById('cfg-chat-id').value.trim() || DEFAULT_CONFIG.CHAT_ID
+      };
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(config));
+      applyConfigToUI();
+      closeSettingsModal();
+      showToast('Đã lưu cài đặt thành công!', 'success');
+    }
+
+    function resetDefaultConfig() {
+      config = { ...DEFAULT_CONFIG };
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(config));
+      applyConfigToUI();
+      openSettingsModal();
+      showToast('Đã khôi phục mặc định', 'info');
+    }
+
+    // --- Visual Effects ---
+    function triggerConfetti() {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: 100,
+        spread: 75,
+        origin: { y: 0.6 },
+        colors: ['#f43f5e', '#d946ef', '#2dd4bf', '#fbbf24', '#ffffff']
+      });
+    }
+
+    function spawnFloatingHearts(count = 8) {
+      const hearts = ['❤️', '💖', '👑', '💸', '✨'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart text-2xl';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = `${15 + Math.random() * 70}vw`;
+        el.style.bottom = `${10 + Math.random() * 20}vh`;
+        el.style.animationDuration = `${1.9 + Math.random() * 1.4}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3300);
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-500 text-white shadow-emerald-500/30',
+        error: 'bg-rose-500 text-white shadow-rose-500/30',
+        info: 'bg-slate-800 dark:bg-white text-white dark:text-slate-900 shadow-slate-900/20'
+      };
+      const icons = {
+        success: 'check-circle-2',
+        error: 'alert-circle',
+        info: 'info'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto animate-pop flex items-center gap-2.5 px-4 py-3 rounded-2xl text-xs font-bold shadow-lg ${colors[type]}`;
+      toast.innerHTML = `<i data-lucide="${icons[type]}" class="w-4 h-4 shrink-0"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      lucide.createIcons();
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
