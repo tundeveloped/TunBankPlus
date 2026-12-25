@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg: #070811;
-      --panel: rgba(18, 20, 36, 0.88);
+      --panel: rgba(18, 20, 36, 0.9);
       --panel-2: rgba(255, 255, 255, 0.05);
       --line: rgba(255, 255, 255, 0.11);
       --txt: #f8fafc;
@@ -27,7 +27,7 @@
 
     html.light {
       --bg: #f4f2f8;
-      --panel: rgba(255, 255, 255, 0.92);
+      --panel: rgba(255, 255, 255, 0.93);
       --panel-2: rgba(15, 23, 42, 0.04);
       --line: rgba(15, 23, 42, 0.11);
       --txt: #0f172a;
@@ -60,7 +60,6 @@
       line-height: 1.4;
     }
 
-    /* Fixed ambient glow */
     .bg-glow {
       position: fixed;
       inset: 0;
@@ -72,7 +71,6 @@
         radial-gradient(circle at 50% 100%, rgba(34, 211, 238, 0.16), transparent 48%);
     }
 
-    /* Locked mobile-first shell */
     .shell {
       position: relative;
       z-index: 1;
@@ -91,7 +89,6 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
-    /* Header */
     .topbar {
       display: flex;
       align-items: center;
@@ -100,158 +97,92 @@
       padding: 10px 12px;
       margin-bottom: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 1.5px solid rgba(255, 77, 141, 0.55);
-      box-shadow: 0 0 18px rgba(255, 77, 141, 0.25);
+      width: 42px; height: 42px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+      border: 1.5px solid rgba(255, 77, 141, 0.55); box-shadow: 0 0 18px rgba(255, 77, 141, 0.25);
     }
     .brand-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       background: linear-gradient(90deg, #ff6fa5, #c084fc, #22d3ee);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .brand-sub {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 99px;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-    }
-    .top-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .brand-sub { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .top-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-    /* Custom vector icon buttons + sheen effect */
     .ico-btn {
-      position: relative;
-      overflow: hidden;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--txt);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
+      position: relative; overflow: hidden; width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--txt);
+      display: grid; place-items: center; cursor: pointer;
     }
-    .ico-btn:active {
-      background: rgba(255, 77, 141, 0.22);
-      border-color: var(--rose);
-    }
+    .ico-btn:active { background: rgba(255, 77, 141, 0.22); border-color: var(--rose); }
 
-    /* Tabs (locked 4-column grid, no wrap) */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      padding: 5px;
-      margin-bottom: 12px;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 5px; margin-bottom: 12px; }
     .tab {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 14px;
-      padding: 8px 4px;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      white-space: nowrap;
+      position: relative; overflow: hidden; border: 1px solid transparent; background: transparent;
+      color: var(--muted); border-radius: 14px; padding: 8px 4px; font-family: inherit;
+      font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      cursor: pointer; white-space: nowrap;
     }
-    .tab.active {
-      color: #fff;
-      background: linear-gradient(135deg, var(--rose), var(--violet));
-      box-shadow: 0 6px 18px rgba(255, 77, 141, 0.35);
-    }
-    .badge-num {
-      position: absolute;
-      top: 4px;
-      right: 6px;
-      font-size: 9px;
-      padding: 1px 5px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
+    .tab.active { color: #fff; background: linear-gradient(135deg, var(--rose), var(--violet)); box-shadow: 0 6px 18px rgba(255, 77, 141, 0.35); }
+    .badge-num { position: absolute; top: 4px; right: 6px; font-size: 9px; padding: 1px 5px; border-radius: 99px; background: rgba(255,255,255,0.22); color: #fff; }
 
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Locked VIP Card (no hover scale) */
+    /* Obsidian Black VIP Card + Corner Tilt */
+    .card-stage {
+      perspective: 900px;
+      margin-bottom: 12px;
+    }
     .vip-card {
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 50%;
       position: relative;
       overflow: hidden;
       border-radius: 22px;
       padding: 18px;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background:
-        radial-gradient(circle at 12% 16%, rgba(255, 77, 141, 0.38), transparent 46%),
-        radial-gradient(circle at 90% 85%, rgba(34, 211, 238, 0.26), transparent 48%),
-        linear-gradient(135deg, #0c0d17 0%, #1c1230 52%, #2a1029 100%);
-      margin-bottom: 12px;
+        radial-gradient(240px circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 60%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 8px),
+        linear-gradient(145deg, #050508 0%, #0d0e15 48%, #161021 100%);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
     }
-    .vip-sheen {
+    .vip-card.tilting {
+      transition: transform 0.07s linear;
+      box-shadow: 0 28px 56px rgba(0, 0, 0, 0.78), 0 0 24px rgba(251, 191, 36, 0.16);
+    }
+    .vip-rim {
       position: absolute;
       inset: 0;
+      border-radius: 22px;
       pointer-events: none;
-      background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.14) 50%, transparent 75%);
-      animation: sheenSweep 4.8s linear infinite;
+      box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.22);
     }
-    @keyframes sheenSweep {
-      0% { transform: translateX(-120%); }
-      100% { transform: translateX(120%); }
-    }
-    .vip-row { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+    .vip-row { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
     .vip-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 99px;
-      background: rgba(251, 191, 36, 0.16);
-      color: #fde68a;
-      border: 1px solid rgba(251, 191, 36, 0.35);
+      display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.12em; padding: 4px 10px; border-radius: 99px;
+      background: linear-gradient(90deg, rgba(251,191,36,0.22), rgba(255,255,255,0.08));
+      color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45);
     }
-    .vip-bal-lbl { font-size: 11px; color: rgba(255,255,255,0.7); margin-top: 14px; display: flex; align-items: center; gap: 6px; }
-    .vip-bal { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; margin: 2px 0 14px; }
-    .vip-meta { font-size: 11px; color: rgba(255,255,255,0.72); }
+    .vip-bal-lbl { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 14px; display: flex; align-items: center; gap: 8px; position: relative; z-index: 2; }
+    .vip-bal {
+      font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; margin: 3px 0 14px;
+      position: relative; z-index: 2;
+      background: linear-gradient(90deg, #ffffff, #fde68a, #cbd5e1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .vip-meta { font-size: 10px; letter-spacing: 0.08em; color: rgba(255,255,255,0.58); }
     .vip-val { font-size: 13px; font-weight: 700; color: #fff; }
 
     .stats-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -259,299 +190,128 @@
     .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
     .stat-num { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; margin-top: 4px; }
 
-    /* Form & fancy effect buttons */
     .box { padding: 16px; margin-bottom: 12px; }
     .box-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
     .box-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
     .lbl { display: block; font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
     .inp {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--txt);
-      font-family: inherit;
-      font-size: 14px;
-      padding: 11px 13px;
-      outline: none;
-      margin-bottom: 10px;
+      width: 100%; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2);
+      color: var(--txt); font-family: inherit; font-size: 14px; padding: 11px 13px; outline: none; margin-bottom: 10px;
     }
     .inp:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.18); }
     .inp-big { font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; padding: 12px 14px; }
 
     .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .chip {
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--txt);
-      border-radius: 12px;
-      padding: 9px 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--panel-2);
+      color: var(--txt); border-radius: 12px; padding: 9px 6px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
     .chip:active { border-color: var(--rose); background: rgba(255, 77, 141, 0.2); }
 
     .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .cat {
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--txt);
-      border-radius: 14px;
-      padding: 9px 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--txt);
+      border-radius: 14px; padding: 9px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .cat.active { border-color: var(--rose); background: rgba(255, 77, 141, 0.2); color: #ff8fb8; }
 
-    /* Fancy Glow + Ripple Button */
     .btn-fancy {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 13px 16px;
-      color: #fff;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 800;
+      position: relative; overflow: hidden; width: 100%; border: none; border-radius: 16px;
+      padding: 13px 16px; color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 800;
       background: linear-gradient(135deg, var(--rose), var(--violet), var(--cyan));
-      background-size: 200% 200%;
-      animation: gradShift 4s ease infinite;
+      background-size: 200% 200%; animation: gradShift 4s ease infinite;
       box-shadow: 0 10px 26px rgba(255, 77, 141, 0.35), inset 0 1px 0 rgba(255,255,255,0.35);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    @keyframes gradShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .btn-fancy::before {
+      content: ''; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-22deg); animation: sweepBtn 3.2s infinite;
     }
+    @keyframes sweepBtn { 0% { left: -120%; } 55%, 100% { left: 170%; } }
+    @keyframes gradShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     .btn-fancy:disabled { opacity: 0.45; cursor: not-allowed; animation: none; box-shadow: none; }
+    .btn-fancy:disabled::before { display: none; }
+
     .ripple {
-      position: absolute;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      background: rgba(255, 255, 255, 0.48);
-      animation: rippleAnim 0.55s ease-out forwards;
-      pointer-events: none;
+      position: absolute; border-radius: 50%; transform: translate(-50%, -50%) scale(0);
+      background: rgba(255, 255, 255, 0.48); animation: rippleAnim 0.55s ease-out forwards; pointer-events: none;
     }
     @keyframes rippleAnim { to { transform: translate(-50%, -50%) scale(4.5); opacity: 0; } }
 
-    /* Pet / Egg Game: TunBank Plus */
+    /* Pet game */
     .pet-stage {
-      position: relative;
-      border-radius: 20px;
-      padding: 18px 14px;
-      text-align: center;
+      position: relative; border-radius: 20px; padding: 16px 14px; text-align: center;
       border: 1px solid rgba(255, 77, 141, 0.25);
-      background:
-        radial-gradient(circle at 50% 25%, rgba(255, 77, 141, 0.22), transparent 62%),
+      background: radial-gradient(circle at 50% 25%, rgba(255, 77, 141, 0.22), transparent 62%),
         linear-gradient(180deg, rgba(139, 92, 246, 0.14), rgba(10, 12, 24, 0.65));
       margin-bottom: 12px;
     }
     .pet-stage-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 99px;
-      background: rgba(34, 211, 238, 0.16);
-      color: var(--cyan);
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      margin-bottom: 10px;
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px;
+      background: rgba(34, 211, 238, 0.16); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); margin-bottom: 10px;
     }
-    .pet-avatar-wrap {
-      width: 146px;
-      height: 146px;
-      margin: 0 auto 10px;
-      position: relative;
-      cursor: pointer;
-    }
-    .pet-bob {
-      animation: petBob 2.6s ease-in-out infinite;
-    }
-    @keyframes petBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
+    .pet-avatar-wrap { width: 140px; height: 140px; margin: 0 auto 8px; position: relative; cursor: pointer; animation: petBob 2.6s ease-in-out infinite; }
+    @keyframes petBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
     .egg-badge {
-      position: absolute;
-      right: -8px;
-      bottom: 4px;
-      background: linear-gradient(135deg, #fbbf24, #f97316);
-      color: #111;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 99px;
-      border: 2px solid #fff;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      position: absolute; right: -8px; bottom: 4px; background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #111; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; border: 2px solid #fff;
     }
     .pet-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .pet-act {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--txt);
-      border-radius: 14px;
-      padding: 10px 6px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+      position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--panel-2);
+      color: var(--txt); border-radius: 14px; padding: 10px 6px; font-family: inherit;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
-    .pet-act:active { border-color: var(--cyan); background: rgba(34, 211, 238, 0.14); }
+    .pet-act:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .bar-wrap { width: 100%; height: 10px; border-radius: 99px; background: var(--panel-2); overflow: hidden; border: 1px solid var(--line); margin: 6px 0; }
     .bar-fill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--rose), var(--cyan)); transition: width 0.35s ease; }
 
+    .level-reward-box {
+      margin-top: 10px; padding: 12px; border-radius: 16px;
+      border: 1px solid rgba(251, 191, 36, 0.28); background: rgba(251, 191, 36, 0.08);
+    }
+
     /* Wheel */
     .wheel-box { position: relative; width: 296px; height: 296px; margin: 10px auto 14px; }
-    .wheel-ptr {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      transform-origin: top center;
-      transition: transform 0.07s ease-out;
-    }
+    .wheel-ptr { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 4; transform-origin: top center; transition: transform 0.07s ease-out; }
     .wheel-ptr.tick { transform: translateX(-50%) rotate(-18deg); }
     #wheel-canvas { width: 100%; height: 100%; border-radius: 50%; display: block; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
     .wheel-hub {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 5;
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      border: 3px solid #fff;
-      background: linear-gradient(135deg, #fbbf24, #ff4d8d);
-      color: #fff;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 5;
+      width: 62px; height: 62px; border-radius: 50%; border: 3px solid #fff;
+      background: linear-gradient(135deg, #fbbf24, #ff4d8d); color: #fff;
+      font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
     }
     .spin-banner {
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px dashed var(--line);
-      background: var(--panel-2);
-      font-size: 12.5px;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 12px;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--line); background: var(--panel-2);
+      font-size: 12px; font-weight: 700; text-align: center; margin-bottom: 12px; min-height: 44px;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    /* History */
-    .hist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
+    .hist-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 15px; border: 1px solid var(--line); background: var(--panel-2); margin-bottom: 8px; cursor: pointer; }
     .hist-amt { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--rose); }
     .hist-amt.egg { color: var(--gold); }
 
-    /* Modal */
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(6px);
-    }
+    .modal { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); }
     .modal.open { display: flex; }
     .modal-card { width: 100%; max-width: 390px; max-height: 88dvh; overflow-y: auto; padding: 18px; }
     .r-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
 
-    /* Toast */
     .toast {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      z-index: 120;
-      padding: 10px 16px;
-      border-radius: 99px;
-      background: #111322;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-      font-size: 12.5px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s;
-      white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-16px); z-index: 120;
+      padding: 10px 16px; border-radius: 99px; background: #111322; color: #fff; border: 1px solid rgba(255,255,255,0.18);
+      font-size: 12.5px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.25s; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Fixed bottom bar on mobile */
     .bottom-nav {
-      position: fixed;
-      left: 50%;
-      bottom: 10px;
-      transform: translateX(-50%);
-      z-index: 50;
-      width: calc(100% - 28px);
-      max-width: 412px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 6px;
+      position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 50;
+      width: calc(100% - 28px); max-width: 412px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px;
     }
-    .b-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 13px;
-      padding: 6px 2px;
-      font-family: inherit;
-      font-size: 10px;
-      font-weight: 800;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
+    .b-btn { border: none; background: transparent; color: var(--muted); border-radius: 13px; padding: 6px 2px; font-family: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
     .b-btn.active { color: #fff; background: linear-gradient(135deg, var(--rose), var(--violet)); }
   </style>
 </head>
@@ -560,16 +320,12 @@
   <div class="toast" id="toast"></div>
 
   <div class="shell">
-    <!-- Top Header (Custom SVG Avatar + Vector Icons) -->
     <header class="panel topbar">
       <div class="brand">
         <div class="brand-avatar" id="header-avatar"></div>
         <div style="min-width:0;">
           <div class="brand-title" id="header-name">TunBank Plus</div>
-          <div class="brand-sub">
-            <span class="dot"></span>
-            <span>@TunDeveloped_bot</span>
-          </div>
+          <div class="brand-sub"><span class="dot"></span><span>@TunDeveloped_bot</span></div>
         </div>
       </div>
       <div class="top-actions">
@@ -579,52 +335,40 @@
       </div>
     </header>
 
-    <!-- Tabs -->
     <div class="panel tabs">
-      <button class="tab active" data-tab="bank" id="tab-btn-bank">
-        <span class="tab-ico"></span>
-        <span>Rút tiền</span>
-      </button>
-      <button class="tab" data-tab="pet" id="tab-btn-pet">
-        <span class="tab-ico"></span>
-        <span>Nuôi Plus</span>
-      </button>
-      <button class="tab" data-tab="wheel" id="tab-btn-wheel">
-        <span class="tab-ico"></span>
-        <span>Vòng quay</span>
-      </button>
-      <button class="tab" data-tab="history" id="tab-btn-history">
-        <span class="tab-ico"></span>
-        <span>Lịch sử</span>
-        <span class="badge-num" id="hist-badge" style="display:none;">0</span>
-      </button>
+      <button class="tab active" data-tab="bank" id="tab-btn-bank"><span class="tab-ico"></span><span>Rút tiền</span></button>
+      <button class="tab" data-tab="pet" id="tab-btn-pet"><span class="tab-ico"></span><span>Nuôi Plus</span></button>
+      <button class="tab" data-tab="wheel" id="tab-btn-wheel"><span class="tab-ico"></span><span>Vòng quay</span></button>
+      <button class="tab" data-tab="history" id="tab-btn-history"><span class="tab-ico"></span><span>Lịch sử</span><span class="badge-num" id="hist-badge" style="display:none;">0</span></button>
     </div>
 
     <!-- VIEW 1: BANK -->
     <section class="view active" id="view-bank">
-      <div class="vip-card">
-        <div class="vip-sheen"></div>
-        <div class="vip-row">
-          <span class="vip-pill">TUNBANK PLUS • VIP</span>
-          <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
-            <rect x="1" y="1" width="34" height="22" rx="5" fill="url(#chipG)" stroke="rgba(255,255,255,0.45)"/>
-            <path d="M12 1V23M24 1V23M1 12H35" stroke="rgba(120,53,15,0.55)" stroke-width="1.2"/>
-            <defs><linearGradient id="chipG" x1="0" y1="0" x2="36" y2="24"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
-          </svg>
-        </div>
-        <div class="vip-bal-lbl">
-          <span>Hạn mức đặc quyền</span>
-          <button id="toggle-bal" style="border:none;background:none;color:#fff;cursor:pointer;font-size:11px;text-decoration:underline;">Ẩn/Hiện</button>
-        </div>
-        <div class="vip-bal" id="vip-bal">Không giới hạn</div>
-        <div class="vip-row">
-          <div>
-            <div class="vip-meta">CHỦ THẺ</div>
-            <div class="vip-val" id="vip-holder">Em Yêu / Người Yêu</div>
+      <div class="card-stage">
+        <div class="vip-card" id="vip-card">
+          <div class="vip-rim"></div>
+          <div class="vip-row">
+            <span class="vip-pill">OBSIDIAN BLACK • VIP</span>
+            <svg width="36" height="24" viewBox="0 0 36 24" fill="none">
+              <rect x="1" y="1" width="34" height="22" rx="5" fill="url(#chipG)" stroke="rgba(255,255,255,0.45)"/>
+              <path d="M12 1V23M24 1V23M1 12H35" stroke="rgba(120,53,15,0.55)" stroke-width="1.2"/>
+              <defs><linearGradient id="chipG" x1="0" y1="0" x2="36" y2="24"><stop stop-color="#fde68a"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs>
+            </svg>
           </div>
-          <div style="text-align:right;">
-            <div class="vip-meta">THẺ ẢO</div>
-            <div class="vip-val" style="font-family:'JetBrains Mono',monospace;">5201 •••• 1314</div>
+          <div class="vip-bal-lbl">
+            <span>Hạn mức đặc quyền</span>
+            <button id="toggle-bal" style="border:none;background:none;color:#fde68a;cursor:pointer;font-size:11px;text-decoration:underline;">Ẩn/Hiện</button>
+          </div>
+          <div class="vip-bal" id="vip-bal">Không giới hạn</div>
+          <div class="vip-row">
+            <div>
+              <div class="vip-meta">CHỦ THẺ</div>
+              <div class="vip-val" id="vip-holder">Em Yêu / Người Yêu</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="vip-meta">THẺ ĐEN</div>
+              <div class="vip-val" style="font-family:'JetBrains Mono',monospace;">5201 •••• 1314</div>
+            </div>
           </div>
         </div>
       </div>
@@ -676,18 +420,21 @@
       </form>
     </section>
 
-    <!-- VIEW 2: GAME NUÔI TUNBANK PLUS -->
+    <!-- VIEW 2: PET -->
     <section class="view" id="view-pet">
       <div class="panel box">
-        <div class="box-title">Game Nuôi TunBank Plus</div>
-        <div class="box-sub">Nuôi lớn để đẻ trứng • Mỗi 8 tiếng nhận 1 trứng = 200 đ</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="box-title">Game Nuôi TunBank Plus</div>
+          <span style="font-size:11px;font-weight:800;color:var(--cyan);" id="pet-daily-quota">5/5 lượt hôm nay</span>
+        </div>
+        <div class="box-sub">Reset 06:30 sáng VN • Lên cấp mở thưởng 8 tiếng (+300đ)</div>
 
         <div class="pet-stage">
-          <div class="pet-stage-badge" id="pet-stage-lbl">Giai đoạn 1 • Bé Tun Chibi</div>
-          <div class="pet-avatar-wrap pet-bob" id="pet-avatar-wrap" title="Chạm để cưng"></div>
-          <div style="font-size:12px;color:var(--muted);font-weight:700;" id="pet-mood">Đang vui vẻ chờ trứng nở</div>
+          <div class="pet-stage-badge" id="pet-stage-lbl">Giai đoạn 1 • Bé Tun Chibi (Lv.1)</div>
+          <div class="pet-avatar-wrap" id="pet-avatar-wrap" title="Chạm để cưng"></div>
+          <div style="font-size:11.5px;color:var(--muted);font-weight:700;" id="pet-reset-note">Reset lượt nâng cấp sau 06:30 VN</div>
 
-          <div style="margin-top:12px;text-align:left;">
+          <div style="margin-top:10px;text-align:left;">
             <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;">
               <span>Điểm lớn (EXP)</span>
               <span id="pet-exp-txt">0 / 100</span>
@@ -697,12 +444,26 @@
         </div>
 
         <div class="pet-actions">
-          <button class="pet-act" id="btn-feed"><span>Cho ăn</span><small style="color:var(--gold);">+15 EXP</small></button>
-          <button class="pet-act" id="btn-pat"><span>Vuốt ve</span><small style="color:var(--rose);">+10 EXP</small></button>
-          <button class="pet-act" id="btn-level"><span>Nâng cấp</span><small style="color:var(--cyan);">+25 EXP</small></button>
+          <button class="pet-act" id="btn-feed"><span>Cho ăn</span><small style="color:var(--gold);">+20 EXP</small></button>
+          <button class="pet-act" id="btn-pat"><span>Vuốt ve</span><small style="color:var(--rose);">+20 EXP</small></button>
+          <button class="pet-act" id="btn-level"><span>Nâng cấp</span><small style="color:var(--cyan);">+35 EXP</small></button>
         </div>
 
-        <div class="panel" style="padding:14px;background:var(--panel-2);">
+        <!-- Level-up 8h reward -->
+        <div class="level-reward-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:12px;font-weight:800;color:#fde68a;">Thưởng lên cấp (8 tiếng = 300đ)</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--gold);" id="lvl-timer">--:--:--</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px;">
+            <span>Gói đang chờ: <b style="color:var(--txt);" id="lvl-queue">0</b></span>
+            <span>Gói sẵn sàng nhận: <b style="color:var(--gold);" id="lvl-ready">0</b></span>
+          </div>
+          <button class="btn-fancy" id="btn-claim-lvl-reward" disabled>Nhận thưởng lên cấp (+300đ/gói)</button>
+        </div>
+
+        <!-- Egg 8h -->
+        <div class="panel" style="padding:14px;background:var(--panel-2);margin-top:10px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <span style="font-size:12.5px;font-weight:800;">Ổ Trứng TunBank Plus</span>
             <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);" id="egg-timer">08:00:00</span>
@@ -720,11 +481,11 @@
       </div>
     </section>
 
-    <!-- VIEW 3: LUCKY WHEEL -->
+    <!-- VIEW 3: WHEEL -->
     <section class="view" id="view-wheel">
       <div class="panel box" style="text-align:center;">
         <div class="box-title">Vòng Quay May Mắn</div>
-        <div class="box-sub">Quay lâu hồi hộp • 1.000.000đ cực khó • Min rút 50K</div>
+        <div class="box-sub">1 lượt/ngày • Reset sau 06:30 sáng VN • Min rút 50K</div>
 
         <div class="wheel-box">
           <div class="wheel-ptr" id="wheel-ptr">
@@ -736,7 +497,7 @@
           <button class="wheel-hub" id="wheel-hub">QUAY</button>
         </div>
 
-        <div class="spin-banner" id="spin-msg">Bấm QUAY để thử vận may săn 1.000.000đ</div>
+        <div class="spin-banner" id="spin-msg">Kiểm tra lượt quay 06:30 sáng VN...</div>
         <button class="btn-fancy" id="spin-btn">Quay ngay (7.5s)</button>
       </div>
 
@@ -770,7 +531,6 @@
     </section>
   </div>
 
-  <!-- Mobile Bottom Nav -->
   <nav class="panel bottom-nav">
     <button class="b-btn active" data-tab="bank">Rút tiền</button>
     <button class="b-btn" data-tab="pet">Nuôi Plus</button>
@@ -778,7 +538,6 @@
     <button class="b-btn" data-tab="history">Lịch sử</button>
   </nav>
 
-  <!-- Receipt Modal -->
   <div class="modal" id="receipt-modal">
     <div class="panel modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -790,7 +549,6 @@
     </div>
   </div>
 
-  <!-- Settings Modal -->
   <div class="modal" id="settings-modal">
     <div class="panel modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -813,9 +571,14 @@
   </div>
 
   <script>
-    const EGG_CYCLE_MS = 8 * 60 * 60 * 1000; // 8 tiếng
-    const EGG_REWARD = 200; // 200 đồng mỗi trứng
+    const EGG_CYCLE_MS = 8 * 60 * 60 * 1000;
+    const EGG_REWARD = 200;
+    const LVL_CYCLE_MS = 8 * 60 * 60 * 1000;
+    const LVL_REWARD = 300;
+    const DAILY_PET_LIMIT = 5;
     const MIN_REWARD_WITHDRAW = 50000;
+    const VN_OFFSET_MS = 7 * 60 * 60 * 1000;
+    const RESET_HOUR_MS = 6.5 * 60 * 60 * 1000; // 06:30 VN
 
     const DEFAULT_CFG = {
       BOT_TOKEN: '8562127504:AAFMvTS-sGn95rlgy64P5K56RUpR5QEHVvM',
@@ -825,24 +588,28 @@
     };
 
     const KEYS = {
-      CFG: 'tbp_cfg_v1',
-      HIST: 'tbp_hist_v1',
-      MOMO: 'tbp_momo_v1',
-      REWARD: 'tbp_reward_v1',
-      PET: 'tbp_pet_v1',
-      THEME: 'tbp_theme_v1',
-      SOUND: 'tbp_sound_v1'
+      CFG: 'tbp_cfg_v2',
+      HIST: 'tbp_hist_v2',
+      MOMO: 'tbp_momo_v2',
+      REWARD: 'tbp_reward_v2',
+      PET: 'tbp_pet_v2',
+      THEME: 'tbp_theme_v2',
+      SOUND: 'tbp_sound_v2'
     };
 
     let cfg = { ...DEFAULT_CFG, ...JSON.parse(localStorage.getItem(KEYS.CFG) || '{}') };
     let hist = JSON.parse(localStorage.getItem(KEYS.HIST) || '[]');
-    let reward = { balance: 0, total: 0, spins: 0, ...JSON.parse(localStorage.getItem(KEYS.REWARD) || '{}') };
+    let reward = { balance: 0, total: 0, spins: 0, lastSpinPeriod: '', ...JSON.parse(localStorage.getItem(KEYS.REWARD) || '{}') };
     let pet = {
       exp: 0,
       level: 1,
+      petPeriod: '',
+      petUsedToday: 0,
       lastEggTick: Date.now(),
       readyEggs: 0,
       eggWallet: 0,
+      lvlTimers: [], // array of timestamps (ms) when each level-up reward finishes 8h
+      lvlReady: 0,
       ...JSON.parse(localStorage.getItem(KEYS.PET) || '{}')
     };
     let soundOn = localStorage.getItem(KEYS.SOUND) !== '0';
@@ -850,7 +617,28 @@
     let selectedCat = 'Trà sữa';
     let lastReceipt = '';
 
-    // Custom non-iOS SVG icons
+    // 06:30 Vietnam period helper (e.g. 2026-12-25)
+    function getVNPeriodInfo(nowMs = Date.now()) {
+      const vnDate = new Date(nowMs + VN_OFFSET_MS);
+      const y = vnDate.getUTCFullYear();
+      const m = vnDate.getUTCMonth();
+      const d = vnDate.getUTCDate();
+      const todayResetVN = Date.UTC(y, m, d, 6, 30, 0) - VN_OFFSET_MS;
+      const activeReset = nowMs >= todayResetVN ? todayResetVN : todayResetVN - 86400000;
+      const nextReset = activeReset + 86400000;
+      const activeDateVN = new Date(activeReset + VN_OFFSET_MS);
+      const key = `${activeDateVN.getUTCFullYear()}-${String(activeDateVN.getUTCMonth() + 1).padStart(2, '0')}-${String(activeDateVN.getUTCDate()).padStart(2, '0')}`;
+      return { key, nextReset };
+    }
+
+    function fmtDur(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const hh = String(Math.floor(s / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
     const SVG_ICONS = {
       soundOn: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
       soundOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
@@ -862,33 +650,22 @@
       hist: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>'
     };
 
-    // Cute chibi avatar inspired by uploaded portrait + headset glow
     function chibiAvatarSVG(size = 42, stage = 1) {
       const crown = stage >= 2 ? '<path d="M38 24L45 11L56 20L64 8L72 20L83 11L90 24Z" fill="#fbbf24" stroke="#fff" stroke-width="2.5"/>' : '';
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 128 128" fill="none">
-          <defs>
-            <linearGradient id="bgA" x1="0" y1="0" x2="128" y2="128">
-              <stop stop-color="#ff4d8d"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/>
-            </linearGradient>
-          </defs>
+          <defs><linearGradient id="bgA" x1="0" y1="0" x2="128" y2="128"><stop stop-color="#ff4d8d"/><stop offset="0.55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
           <rect width="128" height="128" rx="34" fill="url(#bgA)"/>
-          <!-- Headset cups -->
           <rect x="14" y="54" width="18" height="36" rx="9" fill="#111322" stroke="#ff4d8d" stroke-width="3"/>
           <rect x="96" y="54" width="18" height="36" rx="9" fill="#111322" stroke="#22d3ee" stroke-width="3"/>
-          <!-- Face -->
           <rect x="30" y="28" width="68" height="72" rx="32" fill="#fbd3b8"/>
-          <!-- Hair -->
           <path d="M28 56C28 29 45 18 65 18C86 18 100 30 100 56C91 45 81 42 66 44C51 46 38 49 28 56Z" fill="#171929"/>
           ${crown}
-          <!-- Cute eyes & blush -->
           <circle cx="49" cy="67" r="5.5" fill="#171929"/><circle cx="47.3" cy="65.2" r="1.8" fill="#fff"/>
           <circle cx="79" cy="67" r="5.5" fill="#171929"/><circle cx="77.3" cy="65.2" r="1.8" fill="#fff"/>
           <ellipse cx="41" cy="76" rx="6" ry="3.5" fill="#ff6fa5" opacity="0.55"/>
           <ellipse cx="87" cy="76" rx="6" ry="3.5" fill="#ff6fa5" opacity="0.55"/>
-          <!-- Smile -->
           <path d="M57 81C60 86 68 86 71 81" stroke="#9f1239" stroke-width="3" stroke-linecap="round"/>
-          <!-- Hoodie collar -->
           <path d="M36 106C42 96 86 96 92 106V128H36V106Z" fill="#1d2438"/>
         </svg>
       `;
@@ -901,43 +678,24 @@
 
     function toast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(t._id);
-      t._id = setTimeout(() => t.classList.remove('show'), 2500);
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._id); t._id = setTimeout(() => t.classList.remove('show'), 2500);
     }
 
     function beep(kind = 'ok') {
       if (!soundOn) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(), g = ctx.createGain();
         o.connect(g); g.connect(ctx.destination);
-        if (kind === 'tick') {
-          o.type = 'sine'; o.frequency.setValueAtTime(840, ctx.currentTime);
-          g.gain.setValueAtTime(0.03, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03);
-          o.start(); o.stop(ctx.currentTime + 0.035);
-        } else if (kind === 'fail') {
-          o.type = 'sawtooth'; o.frequency.setValueAtTime(280, ctx.currentTime);
-          o.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.35);
-          g.gain.setValueAtTime(0.05, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
-          o.start(); o.stop(ctx.currentTime + 0.4);
-        } else {
-          o.type = 'triangle'; o.frequency.setValueAtTime(620, ctx.currentTime);
-          o.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.16);
-          g.gain.setValueAtTime(0.07, ctx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
-          o.start(); o.stop(ctx.currentTime + 0.3);
-        }
+        if (kind === 'tick') { o.type = 'sine'; o.frequency.setValueAtTime(840, ctx.currentTime); g.gain.setValueAtTime(0.03, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03); o.start(); o.stop(ctx.currentTime + 0.035); }
+        else if (kind === 'fail') { o.type = 'sawtooth'; o.frequency.setValueAtTime(280, ctx.currentTime); o.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.35); g.gain.setValueAtTime(0.05, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38); o.start(); o.stop(ctx.currentTime + 0.4); }
+        else { o.type = 'triangle'; o.frequency.setValueAtTime(620, ctx.currentTime); o.frequency.exponentialRampToValueAtTime(1040, ctx.currentTime + 0.16); g.gain.setValueAtTime(0.07, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28); o.start(); o.stop(ctx.currentTime + 0.3); }
       } catch (e) {}
     }
 
-    // Ripple effect on all fancy/action buttons
     document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('.btn-fancy, .pet-act, .ico-btn, .tab');
+      const btn = e.target.closest('.btn-fancy, .pet-act, .ico-btn, .tab, .chip');
       if (!btn) return;
       const r = btn.getBoundingClientRect();
       const sp = document.createElement('span');
@@ -949,17 +707,42 @@
       setTimeout(() => sp.remove(), 600);
     });
 
+    // Corner-press 3D tilt on Obsidian Black Card
+    const vipCard = document.getElementById('vip-card');
+    function applyCardTilt(e) {
+      const r = vipCard.getBoundingClientRect();
+      const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      const ry = (x - 0.5) * 28;
+      const rx = (0.5 - y) * 24;
+      vipCard.classList.add('tilting');
+      vipCard.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      vipCard.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+      vipCard.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+      vipCard.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    }
+    function resetCardTilt() {
+      vipCard.classList.remove('tilting');
+      vipCard.style.setProperty('--rx', '0deg');
+      vipCard.style.setProperty('--ry', '0deg');
+      vipCard.style.setProperty('--mx', '50%');
+      vipCard.style.setProperty('--my', '50%');
+    }
+    vipCard.addEventListener('pointerdown', applyCardTilt);
+    vipCard.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') applyCardTilt(e); });
+    vipCard.addEventListener('pointerup', resetCardTilt);
+    vipCard.addEventListener('pointerleave', resetCardTilt);
+    vipCard.addEventListener('pointercancel', resetCardTilt);
+
     async function sendTele(html) {
       const res = await fetch(`https://api.telegram.org/bot${cfg.BOT_TOKEN}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ chat_id: cfg.CHAT_ID, text: html, parse_mode: 'HTML' })
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram error');
     }
 
-    // Init icons & theme
     function renderTopIcons() {
       document.getElementById('header-avatar').innerHTML = chibiAvatarSVG(42, pet.level);
       document.getElementById('btn-sound').innerHTML = soundOn ? SVG_ICONS.soundOn : SVG_ICONS.soundOff;
@@ -978,27 +761,19 @@
       document.querySelectorAll('.b-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       if (name === 'wheel') drawWheel();
     }
+    document.querySelectorAll('[data-tab]').forEach(el => el.addEventListener('click', () => switchTab(el.dataset.tab)));
 
-    document.querySelectorAll('[data-tab]').forEach(el => {
-      el.addEventListener('click', () => switchTab(el.dataset.tab));
-    });
-
-    // Theme & sound
-    const savedTheme = localStorage.getItem(KEYS.THEME);
-    if (savedTheme === 'light') document.documentElement.classList.replace('dark', 'light');
+    if (localStorage.getItem(KEYS.THEME) === 'light') document.documentElement.classList.replace('dark', 'light');
     document.getElementById('btn-theme').addEventListener('click', () => {
       const isDark = document.documentElement.classList.toggle('dark');
       document.documentElement.classList.toggle('light', !isDark);
       localStorage.setItem(KEYS.THEME, isDark ? 'dark' : 'light');
     });
     document.getElementById('btn-sound').addEventListener('click', () => {
-      soundOn = !soundOn;
-      localStorage.setItem(KEYS.SOUND, soundOn ? '1' : '0');
-      renderTopIcons();
-      toast(soundOn ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
+      soundOn = !soundOn; localStorage.setItem(KEYS.SOUND, soundOn ? '1' : '0');
+      renderTopIcons(); toast(soundOn ? 'Đã bật âm thanh' : 'Đã tắt âm thanh');
     });
 
-    // Bank UI
     function renderBank() {
       document.getElementById('header-name').textContent = cfg.NAME;
       document.getElementById('vip-holder').textContent = cfg.HOLDER;
@@ -1011,25 +786,16 @@
       badge.style.display = hist.length ? 'inline-block' : 'none';
       badge.textContent = hist.length;
     }
-
     document.getElementById('toggle-bal').addEventListener('click', () => { hideBal = !hideBal; renderBank(); });
 
     const amtInput = document.getElementById('amt-input');
-    amtInput.addEventListener('input', () => {
-      const n = parseNum(amtInput.value);
-      amtInput.value = n ? n.toLocaleString('vi-VN') : '';
-    });
-    document.querySelectorAll('.chip[data-amt]').forEach(c => {
-      c.addEventListener('click', () => { amtInput.value = Number(c.dataset.amt).toLocaleString('vi-VN'); });
-    });
+    amtInput.addEventListener('input', () => { const n = parseNum(amtInput.value); amtInput.value = n ? n.toLocaleString('vi-VN') : ''; });
+    document.querySelectorAll('.chip[data-amt]').forEach(c => c.addEventListener('click', () => { amtInput.value = Number(c.dataset.amt).toLocaleString('vi-VN'); }));
     document.getElementById('chip-max').addEventListener('click', () => { amtInput.value = (2000000).toLocaleString('vi-VN'); });
-    document.querySelectorAll('.cat').forEach(c => {
-      c.addEventListener('click', () => {
-        document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
-        c.classList.add('active');
-        selectedCat = c.dataset.cat;
-      });
-    });
+    document.querySelectorAll('.cat').forEach(c => c.addEventListener('click', () => {
+      document.querySelectorAll('.cat').forEach(x => x.classList.remove('active'));
+      c.classList.add('active'); selectedCat = c.dataset.cat;
+    }));
 
     document.getElementById('withdraw-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1039,85 +805,139 @@
       if (!amount) return toast('Nhập số tiền trước nha');
       if (momo) localStorage.setItem(KEYS.MOMO, momo);
 
-      const code = genCode();
-      const time = nowVN();
+      const code = genCode(), time = nowVN();
       const btn = document.getElementById('send-withdraw-btn');
       btn.disabled = true; btn.textContent = 'Đang gửi...';
       try {
-        await sendTele(
-          `<b>${cfg.NAME} • RÚT TIỀN</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMục đích: ${selectedCat}\nMoMo: <code>${momo || '-'}</code>\nLời nhắn: ${note}\nLúc: ${time}`
-        );
+        await sendTele(`<b>${cfg.NAME} • RÚT TIỀN</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMục đích: ${selectedCat}\nMoMo: <code>${momo || '-'}</code>\nLời nhắn: ${note}\nLúc: ${time}`);
         const item = { id: Date.now(), code, type: 'bank', title: selectedCat, amount, momo: momo || '-', note, time };
-        hist.unshift(item);
-        localStorage.setItem(KEYS.HIST, JSON.stringify(hist));
-        renderBank(); renderHist();
-        beep('ok');
+        hist.unshift(item); localStorage.setItem(KEYS.HIST, JSON.stringify(hist));
+        renderBank(); renderHist(); beep('ok');
         confetti({ particleCount: 75, spread: 70, origin: { y: 0.65 } });
         openReceipt(item);
         amtInput.value = ''; document.getElementById('note-input').value = '';
-      } catch (err) {
-        toast('Lỗi Telegram: ' + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'Gửi yêu cầu rút tiền';
-      }
+      } catch (err) { toast('Lỗi Telegram: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Gửi yêu cầu rút tiền'; }
     });
 
-    // Game Nuôi TunBank Plus (8h egg = 200đ)
+    // Pet & 06:30 VN daily reset + 8h level-up reward
     function savePet() { localStorage.setItem(KEYS.PET, JSON.stringify(pet)); }
-    function syncEggClock() {
+    function syncPetAndClocks() {
       const now = Date.now();
-      const elapsed = now - (pet.lastEggTick || now);
-      if (elapsed >= EGG_CYCLE_MS) {
-        const gained = Math.floor(elapsed / EGG_CYCLE_MS);
-        pet.readyEggs += gained;
-        pet.lastEggTick = now - (elapsed % EGG_CYCLE_MS);
-        savePet();
+      const { key, nextReset } = getVNPeriodInfo(now);
+      let dirty = false;
+
+      if (pet.petPeriod !== key) {
+        pet.petPeriod = key;
+        pet.petUsedToday = 0;
+        dirty = true;
       }
-      const rem = Math.max(0, EGG_CYCLE_MS - (now - pet.lastEggTick));
-      const h = String(Math.floor(rem / 3600000)).padStart(2, '0');
-      const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, '0');
-      const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, '0');
-      document.getElementById('egg-timer').textContent = `${h}:${m}:${s}`;
-      document.getElementById('egg-bar').style.width = Math.min(100, (1 - rem / EGG_CYCLE_MS) * 100) + '%';
+
+      // Egg 8h
+      const elapsedEgg = now - (pet.lastEggTick || now);
+      if (elapsedEgg >= EGG_CYCLE_MS) {
+        pet.readyEggs += Math.floor(elapsedEgg / EGG_CYCLE_MS);
+        pet.lastEggTick = now - (elapsedEgg % EGG_CYCLE_MS);
+        dirty = true;
+      }
+
+      // Level-up reward timers (8h each -> +300đ)
+      if (Array.isArray(pet.lvlTimers) && pet.lvlTimers.length) {
+        const stillRunning = [];
+        for (const finishAt of pet.lvlTimers) {
+          if (now >= finishAt) {
+            pet.lvlReady = (pet.lvlReady || 0) + 1;
+            dirty = true;
+          } else {
+            stillRunning.push(finishAt);
+          }
+        }
+        pet.lvlTimers = stillRunning;
+      }
+
+      if (dirty) savePet();
+
+      const remEgg = Math.max(0, EGG_CYCLE_MS - (now - pet.lastEggTick));
+      document.getElementById('egg-timer').textContent = fmtDur(remEgg);
+      document.getElementById('egg-bar').style.width = Math.min(100, (1 - remEgg / EGG_CYCLE_MS) * 100) + '%';
       document.getElementById('egg-ready-cnt').textContent = pet.readyEggs;
       document.getElementById('egg-wallet').textContent = fmt(pet.eggWallet);
       document.getElementById('btn-collect-egg').disabled = pet.readyEggs <= 0;
       document.getElementById('btn-claim-egg-wallet').disabled = pet.eggWallet < 200;
+
+      const leftPet = Math.max(0, DAILY_PET_LIMIT - pet.petUsedToday);
+      document.getElementById('pet-daily-quota').textContent = `${leftPet}/${DAILY_PET_LIMIT} lượt hôm nay`;
+      document.getElementById('pet-reset-note').textContent = `Reset 06:30 VN sau ${fmtDur(nextReset - now)}`;
+      const disablePetAct = leftPet <= 0;
+      document.getElementById('btn-feed').disabled = disablePetAct;
+      document.getElementById('btn-pat').disabled = disablePetAct;
+      document.getElementById('btn-level').disabled = disablePetAct;
+
+      const queueCount = pet.lvlTimers.length;
+      const nextLvlRem = queueCount ? Math.max(0, pet.lvlTimers[0] - now) : 0;
+      document.getElementById('lvl-timer').textContent = queueCount ? fmtDur(nextLvlRem) : '--:--:--';
+      document.getElementById('lvl-queue').textContent = queueCount;
+      document.getElementById('lvl-ready').textContent = pet.lvlReady || 0;
+      document.getElementById('btn-claim-lvl-reward').disabled = (pet.lvlReady || 0) <= 0;
+      document.getElementById('btn-claim-lvl-reward').textContent = (pet.lvlReady || 0) > 0
+        ? `Nhận thưởng lên cấp (+${fmt(pet.lvlReady * LVL_REWARD)})`
+        : 'Nhận thưởng lên cấp (+300đ/gói)';
+
+      syncWheelLockUI(now);
     }
 
-    function addPetExp(pts, msg) {
-      pet.exp += pts;
+    function doPetAction(expGain, label) {
+      syncPetAndClocks();
+      if (pet.petUsedToday >= DAILY_PET_LIMIT) {
+        return toast('Hết 5 lượt hôm nay! Chờ 06:30 sáng VN');
+      }
+      pet.petUsedToday += 1;
+      pet.exp += expGain;
+      let leveled = 0;
       while (pet.exp >= 100) {
         pet.exp -= 100;
         pet.level += 1;
-        toast(`TunBank Plus lên cấp ${pet.level}!`);
+        leveled += 1;
+        pet.lvlTimers.push(Date.now() + LVL_CYCLE_MS);
       }
       savePet();
       renderPet();
       beep('ok');
-      toast(msg);
+      if (leveled > 0) {
+        toast(`Lên Lv.${pet.level}! Mở ${leveled} gói thưởng 8h (+300đ)`);
+      } else {
+        toast(`${label} (+${expGain} EXP)`);
+      }
     }
 
     function renderPet() {
       const stage = pet.level >= 5 ? 'Giai đoạn 3 • Hoàng Tử Tun' : pet.level >= 2 ? 'Giai đoạn 2 • Tun Lớn' : 'Giai đoạn 1 • Bé Tun Chibi';
       document.getElementById('pet-stage-lbl').textContent = `${stage} (Lv.${pet.level})`;
-      document.getElementById('pet-avatar-wrap').innerHTML = `${chibiAvatarSVG(146, pet.level)}<div class="egg-badge">200đ/8h</div>`;
+      document.getElementById('pet-avatar-wrap').innerHTML = `${chibiAvatarSVG(140, pet.level)}<div class="egg-badge">200đ/8h</div>`;
       document.getElementById('pet-exp-txt').textContent = `${pet.exp} / 100`;
       document.getElementById('pet-exp-bar').style.width = pet.exp + '%';
       document.getElementById('header-avatar').innerHTML = chibiAvatarSVG(42, pet.level);
-      syncEggClock();
+      syncPetAndClocks();
     }
 
-    document.getElementById('btn-feed').addEventListener('click', () => addPetExp(15, 'Đã cho TunBank Plus ăn (+15 EXP)'));
-    document.getElementById('btn-pat').addEventListener('click', () => addPetExp(10, 'Đã vuốt ve cưng Tun (+10 EXP)'));
-    document.getElementById('btn-level').addEventListener('click', () => addPetExp(25, 'Đã nâng cấp chăm sóc (+25 EXP)'));
-    document.getElementById('pet-avatar-wrap').addEventListener('click', () => addPetExp(5, 'Chạm cưng +5 EXP'));
+    document.getElementById('btn-feed').addEventListener('click', () => doPetAction(20, 'Cho ăn'));
+    document.getElementById('btn-pat').addEventListener('click', () => doPetAction(20, 'Vuốt ve'));
+    document.getElementById('btn-level').addEventListener('click', () => doPetAction(35, 'Nâng cấp'));
+    document.getElementById('pet-avatar-wrap').addEventListener('click', () => doPetAction(10, 'Chạm cưng'));
+
+    document.getElementById('btn-claim-lvl-reward').addEventListener('click', () => {
+      if ((pet.lvlReady || 0) <= 0) return;
+      const amt = pet.lvlReady * LVL_REWARD;
+      pet.lvlReady = 0;
+      pet.eggWallet += amt;
+      savePet(); renderPet(); beep('ok');
+      toast(`Đã nhận ${fmt(amt)} thưởng lên cấp vào ví trứng!`);
+    });
 
     document.getElementById('btn-collect-egg').addEventListener('click', () => {
       if (pet.readyEggs <= 0) return;
       const gain = pet.readyEggs * EGG_REWARD;
-      pet.readyEggs = 0;
-      pet.eggWallet += gain;
+      pet.readyEggs = 0; pet.eggWallet += gain;
       savePet(); renderPet(); beep('ok');
       toast(`Đã nhận ${fmt(gain)} vào ví trứng!`);
     });
@@ -1125,23 +945,19 @@
     document.getElementById('btn-claim-egg-wallet').addEventListener('click', async () => {
       const amount = pet.eggWallet;
       if (amount < 200) return;
-      const momo = localStorage.getItem(KEYS.MOMO) || prompt('Nhập số MoMo nhận tiền trứng:') || '';
+      const momo = localStorage.getItem(KEYS.MOMO) || prompt('Nhập số MoMo nhận tiền:') || '';
       if (!momo) return;
-      const code = genCode();
-      const time = nowVN();
+      const code = genCode(), time = nowVN();
       try {
-        await sendTele(`<b>${cfg.NAME} • RÚT VÍ TRỨNG</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);
-        pet.eggWallet = 0;
-        savePet(); renderPet();
-        const item = { id: Date.now(), code, type: 'egg', title: 'Trứng TunBank Plus (200đ/8h)', amount, momo, note: 'Nhận trứng tự động', time };
-        hist.unshift(item);
-        localStorage.setItem(KEYS.HIST, JSON.stringify(hist));
-        renderBank(); renderHist();
-        toast('Đã gửi yêu cầu rút ví trứng!');
+        await sendTele(`<b>${cfg.NAME} • RÚT VÍ NUÔI PLUS</b>\nMã: <code>${code}</code>\nSố tiền: <b>${fmt(amount)}</b>\nMoMo: <code>${momo}</code>\nLúc: ${time}`);
+        pet.eggWallet = 0; savePet(); renderPet();
+        const item = { id: Date.now(), code, type: 'egg', title: 'Ví Nuôi TunBank Plus', amount, momo, note: 'Trứng + thưởng lên cấp', time };
+        hist.unshift(item); localStorage.setItem(KEYS.HIST, JSON.stringify(hist));
+        renderBank(); renderHist(); toast('Đã gửi yêu cầu rút ví nuôi!');
       } catch (e) { toast('Lỗi gửi Telegram'); }
     });
 
-    // Lucky Wheel (Crisp DPR + Long 7.5s + Near-miss 1.000.000đ)
+    // Wheel with 06:30 VN daily lock
     const PRIZES = [
       { label: '1K', value: 1000, c: '#1e1b4b' },
       { label: '2K', value: 2000, c: '#4c1d95' },
@@ -1160,10 +976,26 @@
     const W_SIZE = 296;
     let wAngle = 0, spinning = false, lastSlice = -1, led = 0;
 
+    function syncWheelLockUI(now = Date.now()) {
+      if (spinning) return;
+      const { key, nextReset } = getVNPeriodInfo(now);
+      const locked = reward.lastSpinPeriod === key;
+      document.getElementById('spin-btn').disabled = locked;
+      document.getElementById('wheel-hub').disabled = locked;
+      if (locked) {
+        document.getElementById('spin-btn').textContent = `Mở lại sau ${fmtDur(nextReset - now)}`;
+        document.getElementById('spin-msg').textContent = `Hôm nay đã quay! Qua 06:30 VN (${fmtDur(nextReset - now)}) mới quay tiếp.`;
+      } else {
+        document.getElementById('spin-btn').textContent = 'Quay ngay (7.5s)';
+        if (document.getElementById('spin-msg').textContent.includes('Hôm nay đã quay')) {
+          document.getElementById('spin-msg').textContent = 'Đã qua 06:30 VN! Bấm QUAY ngay.';
+        }
+      }
+    }
+
     function initWheel() {
       const dpr = Math.min(window.devicePixelRatio || 2, 3);
-      wCanvas.width = W_SIZE * dpr;
-      wCanvas.height = W_SIZE * dpr;
+      wCanvas.width = W_SIZE * dpr; wCanvas.height = W_SIZE * dpr;
       wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawWheel();
     }
@@ -1172,8 +1004,7 @@
       const cx = W_SIZE / 2, cy = W_SIZE / 2, r = W_SIZE / 2 - 14;
       const n = PRIZES.length, slice = (Math.PI * 2) / n;
       wCtx.clearRect(0, 0, W_SIZE, W_SIZE);
-      wCtx.beginPath(); wCtx.arc(cx, cy, W_SIZE / 2 - 2, 0, Math.PI * 2);
-      wCtx.fillStyle = '#181829'; wCtx.fill();
+      wCtx.beginPath(); wCtx.arc(cx, cy, W_SIZE / 2 - 2, 0, Math.PI * 2); wCtx.fillStyle = '#181829'; wCtx.fill();
 
       PRIZES.forEach((p, i) => {
         const a0 = wAngle + i * slice, a1 = a0 + slice;
@@ -1181,28 +1012,26 @@
         wCtx.fillStyle = p.c; wCtx.fill();
         wCtx.strokeStyle = p.jack ? '#fde047' : 'rgba(255,255,255,0.25)';
         wCtx.lineWidth = p.jack ? 2.5 : 1.2; wCtx.stroke();
-
-        wCtx.save();
-        wCtx.translate(cx, cy); wCtx.rotate(a0 + slice / 2);
-        wCtx.textAlign = 'right'; wCtx.textBaseline = 'middle';
-        wCtx.fillStyle = '#fff';
+        wCtx.save(); wCtx.translate(cx, cy); wCtx.rotate(a0 + slice / 2);
+        wCtx.textAlign = 'right'; wCtx.textBaseline = 'middle'; wCtx.fillStyle = '#fff';
         wCtx.font = p.jack ? '800 11.5px "Be Vietnam Pro"' : '700 13px "Be Vietnam Pro"';
-        wCtx.fillText(p.jack ? '1.000.000đ' : p.label, r - 12, 0);
-        wCtx.restore();
+        wCtx.fillText(p.jack ? '1.000.000đ' : p.label, r - 12, 0); wCtx.restore();
       });
 
       for (let i = 0; i < 22; i++) {
         const a = (i / 22) * Math.PI * 2;
         const lit = (i + led) % 2 === 0;
-        wCtx.beginPath();
-        wCtx.arc(cx + Math.cos(a) * (r + 7), cy + Math.sin(a) * (r + 7), lit ? 3 : 2, 0, Math.PI * 2);
-        wCtx.fillStyle = lit ? '#fef08a' : 'rgba(255,255,255,0.4)';
-        wCtx.fill();
+        wCtx.beginPath(); wCtx.arc(cx + Math.cos(a) * (r + 7), cy + Math.sin(a) * (r + 7), lit ? 3 : 2, 0, Math.PI * 2);
+        wCtx.fillStyle = lit ? '#fef08a' : 'rgba(255,255,255,0.4)'; wCtx.fill();
       }
     }
 
     function spinWheel() {
+      const { key, nextReset } = getVNPeriodInfo(Date.now());
       if (spinning) return;
+      if (reward.lastSpinPeriod === key) {
+        return toast(`Chưa qua 06:30 VN! Còn ${fmtDur(nextReset - Date.now())}`);
+      }
       spinning = true;
       document.getElementById('spin-btn').disabled = true;
       document.getElementById('wheel-hub').disabled = true;
@@ -1220,7 +1049,6 @@
       const desired = ((ptr - (targetIdx * slice + off)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
       const cur = ((wAngle % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
       let delta = desired - cur; if (delta <= 0) delta += Math.PI * 2;
-
       const total = Math.PI * 2 * 9 + delta;
       const start = wAngle, dur = 7500, t0 = performance.now();
       let ledT = 0;
@@ -1229,7 +1057,6 @@
         const el = now - t0, t = Math.min(1, el / dur);
         wAngle = start + total * (1 - Math.pow(1 - t, 4.5));
         if (el - ledT > 120) { led++; ledT = el; }
-
         const norm = ((ptr - wAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
         const sIdx = Math.floor(norm / slice);
         if (sIdx !== lastSlice) {
@@ -1242,6 +1069,7 @@
 
         const prize = PRIZES[targetIdx];
         reward.balance += prize.value; reward.total += prize.value; reward.spins += 1;
+        reward.lastSpinPeriod = key;
         localStorage.setItem(KEYS.REWARD, JSON.stringify(reward));
         renderReward();
 
@@ -1256,12 +1084,10 @@
           document.getElementById('spin-msg').textContent = `Nhận ${fmt(prize.value)} vào ví thưởng`;
         }
         spinning = false;
-        document.getElementById('spin-btn').disabled = false;
-        document.getElementById('wheel-hub').disabled = false;
+        syncWheelLockUI(Date.now());
       }
       requestAnimationFrame(frame);
     }
-
     document.getElementById('spin-btn').addEventListener('click', spinWheel);
     document.getElementById('wheel-hub').addEventListener('click', spinWheel);
 
@@ -1272,6 +1098,7 @@
       document.getElementById('reward-pct').textContent = pct + '%';
       document.getElementById('reward-cnt').textContent = reward.spins + ' lượt';
       document.getElementById('withdraw-reward-btn').disabled = reward.balance < MIN_REWARD_WITHDRAW;
+      syncWheelLockUI(Date.now());
     }
 
     document.getElementById('withdraw-reward-btn').addEventListener('click', async () => {
@@ -1284,12 +1111,10 @@
         reward.balance = 0; localStorage.setItem(KEYS.REWARD, JSON.stringify(reward));
         const item = { id: Date.now(), code, type: 'reward', title: 'Ví thưởng vòng quay', amount, momo, note: `${reward.spins} lượt quay`, time };
         hist.unshift(item); localStorage.setItem(KEYS.HIST, JSON.stringify(hist));
-        renderReward(); renderBank(); renderHist();
-        toast('Đã gửi yêu cầu rút ví thưởng!');
+        renderReward(); renderBank(); renderHist(); toast('Đã gửi yêu cầu rút ví thưởng!');
       } catch (e) { toast('Lỗi gửi Telegram'); }
     });
 
-    // History & Modals
     function renderHist() {
       const box = document.getElementById('hist-list');
       if (!hist.length) { box.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;">Chưa có giao dịch</div>'; return; }
@@ -1321,10 +1146,8 @@
     document.getElementById('copy-receipt').addEventListener('click', () => { navigator.clipboard?.writeText(lastReceipt); toast('Đã sao chép hoá đơn'); });
 
     document.getElementById('btn-settings').addEventListener('click', () => {
-      document.getElementById('cfg-name').value = cfg.NAME;
-      document.getElementById('cfg-holder').value = cfg.HOLDER;
-      document.getElementById('cfg-token').value = cfg.BOT_TOKEN;
-      document.getElementById('cfg-chat').value = cfg.CHAT_ID;
+      document.getElementById('cfg-name').value = cfg.NAME; document.getElementById('cfg-holder').value = cfg.HOLDER;
+      document.getElementById('cfg-token').value = cfg.BOT_TOKEN; document.getElementById('cfg-chat').value = cfg.CHAT_ID;
       document.getElementById('settings-modal').classList.add('open');
     });
     document.getElementById('close-settings').addEventListener('click', () => document.getElementById('settings-modal').classList.remove('open'));
@@ -1335,10 +1158,8 @@
         BOT_TOKEN: document.getElementById('cfg-token').value.trim() || DEFAULT_CFG.BOT_TOKEN,
         CHAT_ID: document.getElementById('cfg-chat').value.trim() || DEFAULT_CFG.CHAT_ID
       };
-      localStorage.setItem(KEYS.CFG, JSON.stringify(cfg));
-      renderBank();
-      document.getElementById('settings-modal').classList.remove('open');
-      toast('Đã lưu cài đặt');
+      localStorage.setItem(KEYS.CFG, JSON.stringify(cfg)); renderBank();
+      document.getElementById('settings-modal').classList.remove('open'); toast('Đã lưu cài đặt');
     });
     document.getElementById('test-tele').addEventListener('click', async () => {
       try { await sendTele(`<b>${cfg.NAME}</b> • Test kết nối thành công!`); toast('Đã gửi tin test'); }
@@ -1351,7 +1172,7 @@
     renderReward();
     renderHist();
     initWheel();
-    setInterval(syncEggClock, 1000);
+    setInterval(syncPetAndClocks, 1000);
   </script>
 </body>
 </html>
